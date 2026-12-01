@@ -5,9 +5,10 @@ import os
 import re
 import time
 
-from . import ambience, chronicle, vault, director, identity, keeper, leak, personality, places, recall, repeat, simtime, story
+from . import ambience, chronicle, vault, director, identity, keeper, leak, novelty, personality, places, recall, repeat, scene as scene_ledger, simtime, story, world as world_state
 from .config import CH, LLM, ROOT, US
 from .prompt import build_messages, cue_text
+from .rp import directive as directives, interpret, validate
 from .rp.narrator import NARR_ID
 from .rp.ooc import KINDS as OOC_KINDS, clean_notes, finish_ooc, ooc_messages, ooc_words
 from .recall import lexicon as lx
@@ -21,7 +22,7 @@ from .textutil import THINK, cap_reply, finish_reply, human_gap, preview_reply, 
 HARD_RETRY = {"user_voice", "leak", "scrubbed", "echo_all",         # wrote as the user, instruction/prompt text, nothing real left after the repair
               "identity_speaks_for_user", "identity_impersonation", "identity_wrong_name",   # whose turn / who is who ...
               "identity_contradiction", "identity_ignored_fact", "identity_invented", "identity_premise",   # ... and what is on the record
-              "persona_hard", "dup", "pattern_open"}                                # a sheet's mandatory voice broken, a near-verbatim repeat. (An empty reply always retries.)
+              "persona_hard", "dup", "pattern_open"} | validate.HARD | scene_ledger.HARD | world_state.HARD | directives.HARD | {"env_indoors"}      # + ignored the user's action, wrote the user, restated them, leaked OOC/thoughts, restarted, repeated in other words                                # a sheet's mandatory voice broken, a near-verbatim repeat. (An empty reply always retries.)
 QUICK_SKIP = set()      # rules Quick mode would only flag, never retry (empty: a repeated line or a broken voice is still worth a second generation)
 SOFT_RETRY = set()                                                  # e.g. {"time", "env", "ai_speak", "persona", "identity_misgender", "parrot", "repeat", "ending"}; never used in Quick mode
 TIME_BUDGET = 2.0                                                    # all attempts together may not take more than this many times the first one
@@ -186,6 +187,23 @@ def generate_reply(b, send):
     n_ctx = LLM["n_ctx"]                    # the model's whole window: no hard ceiling (the governor below still squeezes if the prompt gets heavy)
     start = int(b.get("from") or 0)
     turns = int(b.get("turn") or len(hist))   # position in the whole chat, which out-of-character messages also count toward
+    # Interpretation: read the latest user message once. Out-of-character asides and private thoughts leave the in-character text here (so identity,
+    # memory, mood, dice and the model never see them as something said or done), and the asides become author's notes for this reply.
+    ground = bool(p.get("ground", True))      # the Grounded replies setting: interpretation before, validation after
+    itp, inline_notes = None, []
+    if ground and cid != NARR_ID and kind == "reply":
+        li = next((i for i in range(len(hist) - 1, -1, -1) if hist[i]["role"] == "user"), -1)
+        if li >= 0:
+            cast_ = [m_.get("name") for m_ in (grp or {}).get("members", []) if m_.get("name")]
+            lr_ = next((m_["content"] for m_ in reversed(hist[:li]) if m_["role"] == "assistant" and (not grp or m_.get("cid") == cid)), "")
+            itp = interpret.read(hist[li]["content"], user=user, char=c.get("name") or "Character", cast=cast_, last_reply=THINK.sub("", lr_).strip(),
+                                 prior_users=[m_["content"] for m_ in hist[:li] if m_["role"] == "user"][-4:], mode=mode, group=bool(grp))
+            itp["fresh"] = li == len(hist) - 1
+            inline_notes = interpret.notes(itp)
+            if itp["kind"] in ("ooc", "thought"):      # nothing happened in the story: carry the scene on, with the author's notes applied
+                hist, kind, itp = hist[:li] + hist[li + 1:], "resume", None
+            elif itp["ic_text"] != hist[li]["content"]:
+                hist = hist[:li] + [dict(hist[li], content=itp["ic_text"])] + hist[li + 1:]
     full = hist                                # the whole in-character chat: identity, names and what the user said are read from all of it
     hist = hist[start:] if 0 < start < len(hist) else hist
     trimmed = len(full) > len(hist)
@@ -194,6 +212,33 @@ def generate_reply(b, send):
         led = identity.build(c, user, full, persona=b.get("persona"), grp=grp)   # derived from the whole chat: edits and rewinds can never leave it stale
         user = led["user"]["name"]             # the name the user asked for in the chat (or the one set in the UI)
     last_user = next((m["content"] for m in reversed(hist) if m["role"] == "user"), "")
+    # The scene ledger: who and what is where, what is hurt, what threatens, what was corrected. Derived from the whole chat every turn (no model call),
+    # so it cannot go stale, and it decides whether the engine may add anything of its own to this scene.
+    sled, calm_, calm_why = None, False, ""
+    scen_txt = (grp or {}).get("scenario") or c.get("scenario") or ""
+    if cid != NARR_ID and kind in ("reply", "nudge", "resume", "continue") and p.get("scene", True):
+        try:
+            sled = scene_ledger.derive(full, user, c.get("name") or "Character", [m_.get("name") for m_ in (grp or {}).get("members", []) if m_.get("name")], scen_txt, group=bool(grp))
+        except Exception:      # the ledger must never stop a reply
+            sled = None
+    if sled:
+        calm_, calm_why = scene_ledger.hold(sled)
+    # The world state (the place the user set, what is where, who established it) and the instructions the user gave the character: both derived from the whole
+    # chat every turn like the ledgers above, so edits and rewinds cannot leave them stale. They decide what the prompt must hold on to and what a finished reply may not do.
+    wld, dirs_ = None, []
+    if cid != NARR_ID and kind in ("reply", "nudge", "resume", "continue") and p.get("scene", True):
+        cast_ = [m_.get("name") for m_ in (grp or {}).get("members", []) if m_.get("name")]
+        sheet_ = " ".join(str(c.get(k_) or "") for k_ in ("description", "personality", "scenario", "backstory", "background", "lore", "appearance"))[:4000] + " " + str((grp or {}).get("scenario") or "")
+        try:
+            wld = world_state.derive(full, user, c.get("name") or "Character", cast_, scen_txt, sheet_text=sheet_)
+        except Exception:
+            wld = None
+        try:
+            dirs_ = directives.derive(full, user, c.get("name") or "Character", cast_, group=bool(grp))
+        except Exception:
+            dirs_ = []
+    if itp and (itp.get("questions") or itp.get("correction") or itp.get("ambiguous") or any(s_.get("impact") for s_ in itp["segments"] if s_["type"] == "action")):
+        calm_, calm_why = True, calm_why or "the user asked, corrected or acted on the character"      # a direct question or action is answered, not interrupted by something new
     lo, hi = want_words(mode, p.get("length", "auto"), last_user)
     if grp:
         lo, hi = max(6, int(lo * .7)), max(14, int(hi * .75))
@@ -206,7 +251,8 @@ def generate_reply(b, send):
     if dcfg["on"] and cid != NARR_ID and kind in ("reply", "nudge", "resume"):
         st_ = b.get("state") or {}
         dplan = director.plan(c, st_, hist, mode=mode, length=p.get("length", "auto"), level=dcfg["level"], turn=int(b.get("turn") or len(hist)),
-                              key=b.get("chat_id") or cid, variant=len(b.get("avoid") or []), kind=kind, chron=st_.get("chron") if isinstance(st_.get("chron"), dict) else None, group=bool(grp))
+                              key=b.get("chat_id") or cid, variant=len(b.get("avoid") or []), kind=kind, chron=st_.get("chron") if isinstance(st_.get("chron"), dict) else None, group=bool(grp),
+                              scene={"hold": calm_, "tone": scene_ledger.tone(sled)})
         if dplan["band"] and p.get("length", "auto") == "auto":
             lo, hi = dplan["band"]
             if grp:
@@ -247,7 +293,7 @@ def generate_reply(b, send):
     stop += ["<<PRIVATE", "[Reply as", "[As ", "(Write only", "\n=== ", "=== PRIVATE", "\nSETTING & STATE", "\nRELATIONSHIP DYNAMIC", "\nPIVOTAL MOMENTS",
              "\nLocation:", "\nCurrent State:", "\nPrimary Dynamic:", "\n[Right now", "\n[Scene]"]      # the model starts echoing an instruction: cut it off right there
     # story time: derived from the whole chat (scenario, messages, author's settings), so the character lives by the story's clock, not the PC's
-    notes_ = clean_notes((b.get("ooc") or {}).get("notes"))
+    notes_ = clean_notes(list((b.get("ooc") or {}).get("notes") if isinstance((b.get("ooc") or {}).get("notes"), list) else []) + inline_notes)
     sim = simtime.derive(full, (grp or {}).get("scenario") or c.get("scenario") or "", notes_ + ([{"kind": "setting", "text": b["scene"]}] if b.get("scene") else []))
     s_start = str(b.get("story_start") or "")[:80]
     if s_start:      # the author set the story clock by hand ("Tuesday 7:40 AM"): it is where the story begins
@@ -260,11 +306,11 @@ def generate_reply(b, send):
     scfg = story.settings(p.get("story"))
     scen_ = (grp or {}).get("scenario") or c.get("scenario") or ""
     wx = story.sky(sim, amb, [scen_] + [m_.get("content") or "" for m_ in full[-8:]], ((grp or {}).get("name") or c.get("name") or "") + scen_[:200], scfg) if scfg["on"] else None
-    if wx and wx["src"] == "dynamic":      # the day's own weather joins the scene, so the physics, the checks and the retries all see the same sky
-        amb = dict(amb, weather=wx["weather"])
+    # (The day's own weather used to be merged into `amb` here, which told the model it was ESTABLISHED and made the checks flag replies that
+    # disagreed with it: a storm over a quiet farm that the story never mentioned. It now stays a background suggestion in story.build, idle scenes only.)
     sto = story.build(c, user, b.get("state") or {}, hist, sim, amb, (b.get("rp") or {}).get("state") or {}, p.get("story"), turns, [THINK.sub("", m["content"]) for m in own][-6:],
                       mode, grp, (b.get("state") or {}).get("chron") if isinstance((b.get("state") or {}).get("chron"), dict) else None,
-                      str((b.get("rp") or {}).get("uskills") or ""), str((b.get("rp") or {}).get("ugear") or ""), wx, (grp or {}).get("members"), narrator=(cid == NARR_ID), loc=loc, doing=story.doing_mod.clean_map(b.get("doing"))) if scfg["on"] else dict(places.standalone(loc, CH, US, turns), info={"on": False})
+                      str((b.get("rp") or {}).get("uskills") or ""), str((b.get("rp") or {}).get("ugear") or ""), wx, (grp or {}).get("members"), narrator=(cid == NARR_ID), loc=loc, doing=story.doing_mod.clean_map(b.get("doing")), hold=calm_, scene_tension=(sled or {}).get("tension", 0), sled=sled, urgent=bool(sled and scene_ledger.hold(sled)[0])) if scfg["on"] else dict(places.standalone(loc, CH, US, turns), info={"on": False})
     if kind not in ("reply", "nudge", "resume"):
         sto = dict(sto, tail="", plan=None)
     if p.get("length", "auto") == "auto" and kind in ("reply", "nudge"):   # room for atmosphere in a horror or intimate beat
@@ -278,14 +324,24 @@ def generate_reply(b, send):
     guard_on = personality.active(c, pcfg) and pcfg["guard"] and kind in ("reply", "nudge")
     rcfg = recall.settings(p.get("mem"))
     veto, known = None, [(b.get("state") or {}).get("summary") or "", b.get("persona") or ""]
+    retired_ = list((sled or {}).get("retired") or [])
+    wveto = world_state.memory_veto(wld)
     if led:
         identity.analyze(led, full, known, kind)      # relevant claims, topic change (first pass: before the memory search)
         cts = [(set(lx.terms(x["quote"])), x["quote"]) for x in led["claims"]]
 
-        def veto(text):   # a stored memory that disagrees with the user's own words is not shown
+        def veto(text):   # a stored memory that disagrees with the user's own words (or uses a word they corrected away) is not shown
             t = rstore.resolve(text, user, c.get("name") or "Character")
             tt = set(lx.terms(t))
+            if any(re.search(r"(?i)\b" + re.escape(r_) + r"(?:s|es)?\b", t) for r_ in retired_) or (wveto and wveto(t)):
+                return True
             return any(ct & tt and identity.claims.conflict(q, t) for ct, q in cts)
+    elif retired_ or wveto:
+        def veto(text):
+            return any(re.search(r"(?i)\b" + re.escape(r_) + r"(?:s|es)?\b", text) for r_ in retired_) or bool(wveto and wveto(text))
+    wclaims_ = []       # the user's own statement that set the place ("I came to Night City to ..."): its exact words ride along with the world state
+    if wld and led and (wld.get("place") or {}).get("name"):
+        wclaims_ = [x_ for x_ in led["claims"] if x_.get("owner") == "user" and wld["place"]["name"].lower() in str(x_.get("quote") or "").lower()][-1:]
     rc = None   # search the memory once per reply (the retries below reuse it)
     mem_state, mem_note = b.get("state"), {}
     if rcfg["on"] and cid != NARR_ID:
@@ -321,6 +377,25 @@ def generate_reply(b, send):
         circ_ = _circ.seed(ms_, b.get("circle")) if b.get("circle") else None
         affs_ = {str(k_): _num(v_) for k_, v_ in (b.get("affs") or {}).items()} if isinstance(b.get("affs"), dict) else None
         rom_ = {str(k_): _num(v_) for k_, v_ in (b.get("rom") or {}).items()} if isinstance(b.get("rom"), dict) else None
+    sctx = None
+    if sled:
+        wild_ = ((sto.get("info") or {}).get("wild") or {}).get("name") or ""
+        sctx = dict(user=user, char=c.get("name") or "Character", full=full, allow=[wild_] if wild_ else [],
+                    grounded=scene_ledger._grounded(full, scen_txt, [(b.get("state") or {}).get("summary") or "", b.get("persona") or "", str(b.get("scene") or ""), " ".join(str(v_) for v_ in c.values() if isinstance(v_, str)),
+                                                                     " ".join(str(v_) for v_ in (grp or {}).values() if isinstance(v_, str)), " ".join(x_.get("text", "") for x_ in notes_ if isinstance(x_, dict)),
+                                                                     " ".join(t_["text"] for t_ in (rc or {}).get("trace", [])), (sto.get("block") or "")]))
+    sterms = []
+    if sled:
+        for e_ in sled["ents"].values():
+            if e_["first"] >= 0:
+                sterms += [e_["noun"], *e_["adj"], *(e_["where"].split() if e_["where"] else [])]
+        for nm_, p_ in sled["people"].items():
+            sterms += [nm_, *(p_["where"].split() if p_["where"] else []), *[r_["part"] for r_ in p_["inj"] if r_["part"]], *p_["hold"].keys()]
+    vctx = dict(char=c.get("name") or "Character", scene_terms=sterms, user=list(dict.fromkeys([user] + (identity.user_labels(led) if led else []))), cast=[m_.get("name") for m_ in (grp or {}).get("members", []) if m_.get("name")],
+                own=[THINK.sub("", m["content"]) for m in own][-6:], others=spoken_by_others, mode=mode,
+                ack_required=bool(itp) and kind == "reply" and (itp.get("fresh") or (b.get("cue") or {}).get("why") in ("mention", "react")),
+                allow=[x_.strip() for x_ in re.split(r"[,;\n]", str(c.get("catchphrases") or "")) if len(x_.strip()) > 3],
+                n_user=len([m for m in full if m["role"] == "user"]), prior_public=[interpret.public_text(m["content"]) for m in full if m["role"] == "user"][:-1][-6:])
     quick = bool(p.get("quick", False))   # Quick replies: at most one re-roll, and only for real mistakes (not for style nits)
     tries_max = 2 if quick else 3
     for attempt in range(tries_max):
@@ -330,8 +405,9 @@ def generate_reply(b, send):
                  gap_s=gap_s, mode=mode, actions=p.get("actions", True), realism=p.get("realism", True),
                  natural=p.get("natural", 2), think=think, fast=bool(p.get("fast", False)), fold=p.get("fold", False), words=(lo, hi), length=p.get("length", "auto"), tail=tail,
                  retry_note=retry_note, group=grp, rp=b.get("rp"), own=own, pers=p.get("pers"), mem=p.get("mem"), recall=rc, turn=turns,
-                 ledger=led, id_tail=id_tail, full=full, trimmed=trimmed, story=sto,
-                 ooc=clean_notes((b.get("ooc") or {}).get("notes")), private=[], dir=dplan,
+                 ledger=led, id_tail=id_tail, full=full, trimmed=trimmed, story=sto, scene_led=sled, scene_hold=calm_,
+                 world=wld, directives=dirs_, world_claims=wclaims_,
+                 ooc=notes_, private=[], dir=dplan, interp=itp, ground=ground,
                  circle=circ_, affs=affs_, rom=rom_)
         budget = cap + (1500 if think else 0)
         level = 0
@@ -394,6 +470,29 @@ def generate_reply(b, send):
             id_pool.append(r)
             if ig["issues"]:
                 r["identity"] = ig["issues"]
+        vd = validate.check(r["text"], itp, vctx) if (ground and kind in ("reply", "resume", "nudge") and cid != NARR_ID) else None
+        if vd:
+            r["text"] = vd["text"]                     # sentences that wrote the user, retold them, leaked a note or repeated a beat are cut when enough is left
+            r["quality"], r["_q"] = vd["scores"], vd["scores"]["overall"]
+        sc_issues = scene_ledger.check_full(r["text"], sled, sctx) if (sled and kind in ("reply", "resume", "nudge")) else []
+        if sc_issues:
+            new_t = scene_ledger.repair(r["text"], sc_issues)       # offending sentences are cut when enough is left
+            if new_t != r["text"]:
+                r["text"] = new_t
+                sc_issues = [x_ for x_ in sc_issues if scene_ledger.still(new_t, x_)]
+        di_issues, wd_issues = [], []
+        if cid != NARR_ID and kind in ("reply", "resume", "nudge"):
+            dctx = dict(char=c.get("name") or "Character", user=user)
+            if dirs_:       # the character did the opposite of what it was told and did not say it was refusing: the gesture is cut, or the reply regenerated
+                di_issues = directives.check(r["text"], dirs_, dctx)
+                if di_issues:
+                    new_t = directives.repair(r["text"], di_issues)
+                    if new_t != r["text"]:
+                        r["text"] = new_t
+                        if not directives.still(new_t, dirs_, dctx["char"], user):
+                            di_issues = [(rl_ + "_cut", nt_, sn_) for rl_, nt_, sn_ in di_issues]
+            if wld:         # the user's place renamed, or something the story established declared gone with no cause shown
+                wd_issues = world_state.check(r["text"], wld)
         pg = personality.check_reply(c, b.get("state"), r["text"], [THINK.sub("", m["content"]) for m in own][-6:], mode, pcfg) if guard_on else None
         if pg:
             r["pers"] = {"score": pg["score"], "flags": pg["flags"], "retries": attempt}
@@ -401,7 +500,11 @@ def generate_reply(b, send):
         ai_hard = bool(personality.lexicon.AI_HARD.search(r["text"]))
         ai_soft = bool(personality.lexicon.AI_SOFT.search(r["text"]))
         cn = c.get("name") or "Character"
-        fired = []      # (rule, note for a retry): every check that tripped on this attempt, whether or not it earns a retry
+        fired = list(vd["fired"]) if vd else []      # (rule, note for a retry): every check that tripped on this attempt, whether or not it earns a retry
+        for rl_, nt_, _n in sc_issues:
+            fired.append((rl_, nt_))
+        for rl_, nt_, _n in di_issues + wd_issues:
+            fired.append((rl_, nt_))
         if r.get("flip"):    # the reply was headed 'Reply as <the user>': the model took the user's seat
             fired.append(("user_voice", f"You are {cn}, not {user}. {user} is the other person; never write as {user}."))
         elif r.get("leak"):
@@ -421,9 +524,14 @@ def generate_reply(b, send):
         qn = story.check(r["text"], sto.get("plan")) if kind in ("reply", "nudge", "resume") and scfg["endings"] else ""
         if qn:
             fired.append(("ending", qn))       # story.repair cuts an unwanted closing question below
-        en = ambience.env_note(r["text"], amb, sim) if kind in ("reply", "nudge") else ""
-        if en:
-            fired.append(("env", en))
+        ei = ambience.env_issue(r["text"], amb, sim) if kind in ("reply", "nudge") else None
+        if ei:
+            rl_e, nt_e = ei
+            if rl_e == "env_indoors":       # rain falling on people indoors: the sentence is cut when enough is left, otherwise the reply is regenerated
+                new_t, ncut = validate._cut(r["text"], lambda kd_, sn_: ambience.indoor_weather_bad(sn_))
+                if ncut and validate._words(new_t) >= 4:
+                    r["text"], rl_e = new_t, "env_indoors_cut"
+            fired.append((rl_e, nt_e))
         if kind == "reply" and last_user and similar(r["text"], [last_user]) and len(last_user.split()) > 3:
             fired.append(("parrot", f"You repeated {user}'s own message. Respond as {cn} with your own words, thoughts and decision."))
         for code in (ig["issues"] if ig else []):
@@ -456,7 +564,7 @@ def generate_reply(b, send):
         if fired:
             tlog.append(dict(attempt=attempt, rules=[rl for rl, _ in fired], retried=bool(todo) and not why_not, why_not=why_not, ms=int(dt * 1000)))
         if todo and not why_not:
-            if any(rl in ("dup", "repeat") for rl, _ in todo):
+            if any(rl in ("dup", "repeat", "semantic_repeat") for rl, _ in todo):
                 samp = dict(samp, temperature=min(1.4, samp["temperature"] + .15), repeat_penalty=min(1.5, samp["repeat_penalty"] + .05))
             retry_note = " ".join(dict.fromkeys(nt for _, nt in todo if nt))
             continue
@@ -471,7 +579,26 @@ def generate_reply(b, send):
         best["pers"]["retries"] = tries
     clean = [x for x in cands if not x.get("_hard")]
     if best and best.get("_hard") and clean:      # a later attempt that failed hard (no retry left) loses to an earlier one that did not
-        best = clean[-1]
+        best = max(clean, key=lambda x: x.get("_q", 0))
+    elif best and best.get("_hard") and len(cands) > 1:      # every attempt failed: keep the one with the fewest hard failures, then the best score
+        best = min(cands, key=lambda x: (x.get("_hard", 0), -x.get("_q", 0)))
+    if best and itp is not None and {"controls_user", "ooc_leak", "knows_thought"} & set(best.get("_fired") or []) and kind in ("reply", "resume"):
+        # out of attempts and the reply still writes the user, leaks a note or uses a private thought: cut it down, whatever is left
+        vs = validate.check(best["text"], itp, vctx, strict=True)
+        best["text"] = vs["text"]
+        if {"controls_user", "ooc_leak", "knows_thought"} & {rl for rl, _ in vs["fired"] if not rl.endswith("_cut")}:
+            best["text"] = f"*{c.get('name') or 'Character'} waits, watching {user}.*"
+        best["_fired"] = [x for x in best["_fired"] if x not in ("controls_user", "ooc_leak", "knows_thought")] + ["agency_cut"]
+    if best and cid != NARR_ID and kind in ("reply", "resume", "nudge") and {"directive_override", "world_place", "world_vanish", "env_indoors"} & set(best.get("_fired") or []):
+        # out of attempts and the reply still breaks the scene: cut the offending sentences; an instruction that cannot be cut out is answered by holding still
+        cn_ = c.get("name") or "Character"
+        if wld:
+            wi_ = world_state.check(best["text"], wld)
+            if wi_:
+                best["text"] = world_state.repair(best["text"], wi_)
+        if dirs_ and directives.still(best["text"], dirs_, cn_, user):
+            best["text"] = f"*{cn_} stays where {cn_} is, eyes on {user}.*"
+        best["_fired"] = [x for x in best["_fired"] if x not in ("directive_override", "world_place", "world_vanish", "env_indoors")] + ["scene_cut"]
     if best and (personality.lexicon.AI_HARD.search(best["text"]) or personality.lexicon.AI_SOFT.search(best["text"])):
         # Clean out any AI confession / assistant sentences if they persisted across retries
         cleaned_sents = [s for s in re.split(r"(?<=[.!?…])\s+", best["text"])
@@ -493,6 +620,11 @@ def generate_reply(b, send):
     if scfg["endings"] and kind in ("reply", "nudge", "resume") and sto.get("plan"):
         best["text"] = story.repair(best["text"], sto["plan"])      # out of attempts: a closing question that is not wanted is cut, never kept
     best["world"] = sto.get("info") or {}
+    if sled:
+        best["scene"] = {"threats": sled["threats"], "tension": sled["tension"], "hold": calm_why if calm_ else "", "retired": sled["retired"],
+                         "hurt": {k_: [scene_ledger._fmt_inj(r_) for r_ in v_["inj"] if not r_["healed"]] for k_, v_ in sled["people"].items() if any(not r_["healed"] for r_ in v_["inj"])}}
+    if wld:
+        best["wstate"] = dict(world_state.public(wld), orders=[d_["text"] for d_ in dirs_])
     if dplan and dplan.get("dyn"):
         best["dyn"] = dict(dplan["dyn"], len=director.len_class(best["text"], mode))
     if reg and kind in ("reply", "resume", "nudge", "continue"):
@@ -500,6 +632,9 @@ def generate_reply(b, send):
     best.pop("_ni", None)
     best.pop("_rep", None)
     best.pop("_hard", None)
+    best.pop("_q", None)
+    if itp:
+        best["interp"] = {"kind": itp["kind"], "addressed": itp["addressed"], "events": [s["type"] for s in itp["segments"]], "ooc_notes": len(inline_notes)}
     best["flags"] = sorted(set(best.pop("_fired", []) or []))      # what tripped on the reply that was kept: flagged, not retried
     best["retry_log"] = tlog
     if tlog:

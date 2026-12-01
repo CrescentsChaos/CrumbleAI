@@ -17,6 +17,7 @@ who disagrees, who backs someone up, who is drawn into a side conversation.
 import re
 
 from ..personality import stimulus
+from .interpret import public_text
 from .mentions import find_ids
 from .relations import RELS, adult, stage_idx
 
@@ -251,7 +252,7 @@ def observe_user(circle, members, text, user="", affs=None, rom=None):
     by = {m["id"]: m for m in members}
     ids = list(by)
     notes, hit = [], set()
-    t = stimulus.tone(text or "")
+    t = stimulus.tone(public_text(text or ""))
     tg = list(dict.fromkeys(find_ids(text or "", members, True) + find_ids(text or "", members, False)))
     if tg and _warm(t):
         for s in tg:

@@ -1,0 +1,206 @@
+{
+ "id": "yhp3jvwc",
+ "title": "hey",
+ "updated": 1795973083.2721214,
+ "history": [
+  {
+   "role": "user",
+   "content": "hey",
+   "ts": 1795973068006
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman turns slowly, one eyebrow raised*\n\"Ah, it's you. To what do I owe the pleasure?\"",
+   "think": "",
+   "ts": 1795973078978,
+   "stat": {
+    "tok": 26,
+    "ms": 8010
+   },
+   "pers": {
+    "score": 88,
+    "flags": [
+     "uses contractions"
+    ],
+    "retries": 0
+   },
+   "recalled": [],
+   "dyn": {
+    "tone": "curious",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1795973070867,
+   "mundo": {
+    "add": [],
+    "scene": "",
+    "recent": []
+   },
+   "snap": "{\"mood\":\"neutral\",\"emoji\":\"😐\",\"energy\":\"medium\",\"affection\":50,\"facts\":[],\"summary\":\"\",\"sumUpto\":0}",
+   "thought": "I wonder what this one wants this time.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 0.12,
+    "h": 0
+   },
+   "mo": {
+    "m": "neutral",
+    "e": "😐",
+    "d": 0,
+    "f": 1
+   }
+  }
+ ],
+ "state": {
+  "mood": "neutral",
+  "emoji": "😐",
+  "energy": "medium",
+  "affection": 50,
+  "facts": [],
+  "summary": "",
+  "sumUpto": 0,
+  "log": [
+   {
+    "ts": 1795973083245,
+    "mood": "neutral",
+    "emoji": "😐",
+    "aff": 50,
+    "thought": "I wonder what this one wants this time.",
+    "score": 88
+   }
+  ],
+  "mem": {
+   "v": 2,
+   "seq": 0,
+   "turn": 2,
+   "rev": 1,
+   "scene": "{{char}}'s study in the Batcave",
+   "recent": [
+    {
+     "text": "{{user}} greeted {{char}}",
+     "imp": 0.07,
+     "turn": 2,
+     "ts": 1795973083245
+    }
+   ],
+   "items": [],
+   "legacy": true,
+   "ents": {},
+   "rels": [],
+   "archive": [],
+   "tomb": [],
+   "ing": {
+    "n": 1,
+    "fps": [],
+    "cp": {
+     "0": "4bcd7059db"
+    }
+   }
+  },
+  "cast": {
+   "un": "",
+   "ug": "m",
+   "wrong": []
+  },
+  "pers": {
+   "frac": 0,
+   "grudge": 0,
+   "va": [
+    0,
+    0
+   ],
+   "mood": "neutral",
+   "ts": 1795973083245,
+   "n": 1,
+   "drift": [
+    {
+     "ts": 1795973083245,
+     "score": 88,
+     "flags": [
+      "uses contractions"
+     ]
+    }
+   ],
+   "canon": []
+  },
+  "chron": {
+   "v": 1,
+   "seq": 0,
+   "turn": 2,
+   "covered": 2,
+   "items": []
+  }
+ },
+ "cfg": {
+  "mode": "story",
+  "length": "auto",
+  "scene": "",
+  "notes": [],
+  "theme": null,
+  "places": [
+   {
+    "id": "f64f4f02",
+    "since": 0
+   }
+  ],
+  "doing": [
+   {
+    "since": 1,
+    "pid": "f64f4f02",
+    "key": "f64f4f02|0|7|0",
+    "turn": 1,
+    "ids": [
+     "06a661c7"
+    ],
+    "people": {
+     "06a661c7": {
+      "id": "06a661c7",
+      "here": false,
+      "doing": "",
+      "state": "free",
+      "free": 0,
+      "stance": "",
+      "away": "Patrolling Gotham's rooftops",
+      "wants": ""
+     }
+    },
+    "clock": "around 10:00 PM (night)"
+   }
+  ]
+ },
+ "rp": {
+  "rel": {
+   "06a661c7": {
+    "type": "auto",
+    "v": 0.12,
+    "ms": [],
+    "hist": [],
+    "peak": 0.12
+   }
+  },
+  "body": {
+   "user": {
+    "inj": [],
+    "ill": [],
+    "tired": 0,
+    "dead": false,
+    "died": null,
+    "stash": null,
+    "rev": 0,
+    "n": 0,
+    "ko": false
+   },
+   "06a661c7": {
+    "inj": [],
+    "ill": [],
+    "tired": 0,
+    "dead": false,
+    "died": null,
+    "stash": null,
+    "rev": 0,
+    "n": 0,
+    "ko": false
+   }
+  }
+ }
+}

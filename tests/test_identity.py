@@ -379,7 +379,7 @@ class EpisodicMemoryAndExactRecall(unittest.TestCase):
 
     def test_what_was_never_told_is_not_invented(self):
         t = self.ask("What is my favorite color?", "Blue! You always wear blue.", "*Faith shrugs.* You never told me.")
-        self.assertEqual(t, "*Faith shrugs.* You never told me.")
+        self.assertIn("You never told me.", t)       # (the shrug may be trimmed: Faith has shrugged in recent replies, see novelty.py)
         self.assertIn("never told Faith this", self.sim.llm.chat[0][-1]["content"])
 
     def test_a_memory_contradicting_the_user_is_vetoed_at_retrieval(self):

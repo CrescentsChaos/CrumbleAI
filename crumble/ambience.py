@@ -34,6 +34,7 @@ PLACES = [
     ("the street", r"\bstreet\b|sidewalk|pavement|crosswalk|alley", False, "traffic, footsteps, voices from windows; exhaust, food stalls; wind between buildings"),
     ("the park", r"\bpark\b|garden|bench\b|playground", False, "birds, leaves, distant children; cut grass, earth; open air"),
     ("the forest", r"forest|woods\b|woodland|trail\b|\bpath through", False, "branches creaking, leaves, something small moving unseen; pine, damp earth; uneven ground, filtered light"),
+    ("the warehouse", r"warehouse|factory floor|\bfactory\b|hangar|bunker|storage unit", True, "echoing space, dripping, metal creaking, rain drumming on a tin roof far overhead; dust, rust, machine oil; cold concrete, shadows between crates"),
     ("the beach", r"beach|shore\b|seaside|\bdock\b|pier\b", False, "waves, gulls, wind; salt, seaweed; sand underfoot"),
     ("the rooftop", r"rooftop|(?<!rain )(?<!rains )(?<!raining )(?<!drumming )(?<!patter )(?<!pattering )(?<!hail )on the roof\b|balcony|terrace", False, "wind, the city far below; cold metal rails; open sky"),
     ("the graveyard", r"graveyard|cemetery|tomb|mausoleum", False, "wind through stone, a distant bird, nothing else; wet earth, old stone; uneven ground, mist"),
@@ -45,12 +46,16 @@ PLACES = [
 OUTSIDE = re.compile(r"(?i)\b(?:step(?:s|ped|ping)?|walk(?:s|ed|ing)?|head(?:s|ed|ing)?|go(?:es)?|went|run(?:s|ning)?|ran)\s+(?:back\s+)?(?:out(?:side)?|into the (?:rain|snow|storm|cold|night|fog))\b|\bout\s+the\s+door\b")
 INSIDE = re.compile(r"(?i)\b(?:step(?:s|ped)?|come|came|duck(?:s|ed)?|run(?:s)?|ran|go(?:es)?|went|get(?:s)?|got)\s+(?:back\s+)?(?:inside|indoors)\b|\binto the (?:house|building|shelter|shop|café|cafe)\b")
 
+# A plain statement of where they are is as good as walking there: "We're inside an abandoned warehouse." The later statement wins.
+OUTSIDE = re.compile(OUTSIDE.pattern + r"|\b(?:we|i|you)(?:'re|'m| are| am)\s+(?:now\s+|both\s+|all\s+|still\s+)?(?:outside|outdoors)\b")
+INSIDE = re.compile(INSIDE.pattern + r"|\b(?:we|i|you)(?:'re|'m| are| am)\s+(?:now\s+|both\s+|all\s+|still\s+)?(?:inside|indoors)\b")
+
 # (key, regex, outdoors guidance, indoors guidance)
 WEATHER = [
-    ("storm", r"thunder|lightning|\bstorm(?:y|ing|s)?\b|\bgale\b|tempest",
+    ("storm", r"thunder(?:storms?|claps?|bolts?|ous)?\b(?!\w)|\bthundery\b|lightning\b(?![- ](?:fast|quick|reflex|speed|strike of|bolt of))|\bstorm(?:y|ing|s)?\b(?!\s+(?:out|off|in|into|away|past|through|up|down|toward|towards|over|across|the|back|around|upstairs|downstairs|out of))|\bgale\b|tempest",
      "thunder arrives AFTER the lightning, close ones crack and rattle the chest; wind slaps rain sideways, umbrellas fail, everyone is soaked through, voices are shouted, light is green-grey",
      "thunder rattles the windows, lightning flashes white across walls, rain drums hard on the roof, lights may flicker, the power can fail"),
-    ("rain", r"\brain(?:ing|s|ed|y)?\b|drizzl\w*|downpour|\bwet weather\b",
+    ("rain", r"\brain(?:ing|s|ed|y)?\b(?!\s+(?:blows?|down on|fire|punches|kisses|curses|insults|abuse))|drizzl\w*|downpour|\bwet weather\b",
      "rain on skin, cold drops down the collar, hair and clothes darkening and clinging, wet shoes squelching, puddles and splashing tyres, the smell of wet earth and tarmac, everything muted by the hiss of rain",
      "rain ticking on glass and roof, a steady soft drumming under the quiet, streaked windows, a damp coat by the door, a cosier, closer-feeling room, gloomy light"),
     ("snow", r"\bsnow(?:ing|s|y|fall|flakes?)?\b|blizzard|flurr\w*|\bsleet\b",
@@ -65,7 +70,7 @@ WEATHER = [
     ("hot", r"heat\s?wave|scorching|sweltering|\bhumid\b|blistering heat|baking hot",
      "heavy air, sweat on the back of the neck, squinting in glare, sticky clothes, seeking shade and water, slowed movement and short tempers",
      "stuffy air, sticky skin, fans whirring, a glass sweating on the table, windows open, drowsiness"),
-    ("cold", r"\bfreezing\b|\bfrost(?:y|ed)?\b|bitter cold|icy wind|\bchilly\b",
+    ("cold", r"\bfreezing\b(?!\s+(?:in place|up|on the spot|mid|where|stock|still|there|and|as|when|at|with|before))|\bfrost(?:y|ed)?\b|bitter cold|icy wind|\bchilly\b",
      "stiff fingers, breath fogging, shivers, hunched shoulders, hands tucked in sleeves, cheeks stinging",
      "cold floors and glass, hands round a warm mug, layers, a heater ticking"),
     ("clear", r"\bsunny\b|sunshine|clear sky|cloudless|blue sky|bright sun|sun(?:light)? streaming",
@@ -204,6 +209,29 @@ _JOKY = re.compile(r"(?i)\b(?:giggl\w+|cheerful(?:ly)?|bubbly|chirp(?:s|ed|y)|sk
 _COLD_DOM = re.compile(r"(?i)\b(?:sweat(?:ing)?\s+in\s+the\s+heat|baking\s+sun|scorching)\b")
 
 
+# Weather FALLING on people who are indoors, in any wording ("The rain continues to pour down around them"). Heard through a roof or a window is fine.
+_INDOOR_FALL = re.compile(r"(?i)\b(?:(?:rain|snow|sleet|hail|water)\s+(?:continues?|keeps?|comes?|streams?|beats?|drives?|pours?|poured|pouring|falls?|fell|falling|lashes|pelts)\b|"
+                          r"(?:pour(?:s|ed|ing)?|fall(?:s|ing)?|come|comes|coming)\s+down\s+(?:around|on|over)\s+(?:them|us|you|him|her|both)\b|(?:downpour|rain|storm)\s+(?:around|over)\s+(?:them|us|you|him|her|both)\b|"
+                          r"(?:soaks?|drench\w*|pelts?|lashes)\s+(?:them|us|you|him|her|both)\b)")
+_INDOOR_OK = re.compile(r"(?i)\b(?:roof|windows?|glass|panes?|walls?|tin|skylights?|overhead|outside|muffled|distant|far\s+off|beyond|drum\w*|patter\w*|hear\w*|sound\w*|against|through\s+the|leak\w*|drip\w*|puddles?)\b")
+
+
+def indoor_weather_bad(sentence):
+    """One sentence in which rain, snow or water falls on people who are indoors."""
+    s = re.sub(r"\*([^*]+)\*", r"\1", sentence or "")
+    return bool((_INDOOR_BODY.search(s) or _INDOOR_FALL.search(s)) and not _INDOOR_OK.search(s)
+                and not re.search(r"(?i)\b(?:just\s+came|came\s+in|comes\s+in|stepp?(?:ed|s)\s+in|dripping\s+from)\b", s))
+
+
+def env_issue(text, amb, sim=None):
+    """None when the reply fits the scene, else (rule, note). Weather falling on people indoors is its own rule ('env_indoors'): it is a physical
+    contradiction the model is told about in the prompt and still writes, so it is repaired or regenerated, not just flagged."""
+    note = env_note(text, amb, sim)
+    if note:
+        return ("env_indoors" if note.startswith("The characters are indoors") else "env", note)
+    return None
+
+
 def env_note(text, amb, sim=None):
     """'' when the reply fits the scene, else a correction for a retry. Conservative: only clear contradictions."""
     if not text or not amb:
@@ -214,7 +242,8 @@ def env_note(text, amb, sim=None):
         return f"The weather in this scene is {w}. Do not write sunshine, blue sky or clear weather unless the story clearly changes it."
     if w == "clear" and _RAIN.search(plain) and not re.search(r"(?i)\b(?:starts?|began|begins|beginning)\s+to\s+(?:rain|snow|drizzle)|clouds?\s+(?:roll|gather|build)", plain):
         return "It is clear weather in this scene. Do not add rain, snow or thunder out of nowhere; if the weather should turn, show it building first (clouds, wind, a change in the air)."
-    if ind is True and w in ("rain", "storm", "snow") and _INDOOR_BODY.search(plain) and not re.search(r"(?i)\b(?:just\s+came|came\s+in|comes\s+in|stepp?(?:ed|s)\s+in|dripping\s+from)\b", plain):
+    if ind is True and w in ("rain", "storm", "snow") and ((_INDOOR_BODY.search(plain) and not re.search(r"(?i)\b(?:just\s+came|came\s+in|comes\s+in|stepp?(?:ed|s)\s+in|dripping\s+from)\b", plain))
+                                                          or any(indoor_weather_bad(x) for x in re.split(r"(?<=[.!?])\s+", plain))):
         return f"The characters are indoors, so the {w} is heard and seen through windows and walls, not felt on their skin. Keep them dry unless they just came in from it."
     if amb.get("horror") == 2 and len(_JOKY.findall(plain)) >= 1:
         return "This is a horror scene. Remove cheerful, bubbly or giggling wording; keep the tension, the fear in the body and the dread."

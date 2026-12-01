@@ -1,3 +1,61 @@
+ROLEPLAY CONSISTENCY: the user's instructions, the user's world and a stable scene (Batman / Crescent regression log)
+Drop these over your project (same relative paths), delete the __pycache__ folders, restart. Nothing to configure (params.scene=false switches it off with the scene ledger).
+
+  WHAT THE LOG SHOWED, AND WHERE IT CAME FROM (each traced by replaying the logged chat through the real stages; tests/golden/batman_crescent_log.txt):
+    - INSTRUCTIONS: "Don't follow me. Stay here." and "Don't move." WERE recorded by the scene ledger, but only as two bullets that nothing ever checked a reply against: scene.check_full returned nothing for the logged
+      violations, and the answer check counted "takes a step closer" as a reaction to "Don't move" (step/closer are reaction words). Only the last two asks reached the prompt, so a new one pushed the old one out.
+    - SCENE: "We're inside an abandoned warehouse. There's one entrance..." was read as the user SPEAKING (type dialogue), so no stage saw it as a scene fact. ambience only understood motion ("step inside"), so after
+      "I step outside" the scene stayed OUTDOORS and the prompt told the model rain is "felt in the body"; "warehouse" was not a place. The indoor-rain check was one narrow regex ("rain soaks", "rain falls") that missed
+      "The rain continues to pour down around them", and even a match was only flagged, never repaired. "motorcycle" was not in the vehicle vocabulary and nothing tracked objects outside threats, weapons and vehicles,
+      so "The motorcycle is gone" (an answer to "Is the motorcycle still outside?") had nothing to contradict.
+    - USER FACTS: the prompt's authority order put the sheet and "what has already happened" ABOVE "what the user writes in the story" and called the sheet and lore "the truth", so Gotham beat Night City by design.
+      The user's claims reached the prompt only when they shared words with the latest message, and nothing checked a reply for the character's own city. Summaries and memories could carry it back in.
+
+  crumble/world.py          NEW  the world state, derived from the whole chat every turn (no model call, nothing saved): the place the user set, the character's retired default world, where the scene is (indoors/outdoors),
+                                 things with a place, a holder and a state, each tagged with who established it. block() writes it in three tiers (binding / shown in the story / not established); tail() answers a question about it;
+                                 check() flags the user's place renamed and an established thing declared gone with no cause shown; repair(), memory_veto(), sanitize() for replies, memories and summaries
+  crumble/rp/directive.py   NEW  instructions the user gave the character, with lifetimes, replacement and release; check() flags a reply that does the opposite WITHOUT refusing openly; repair() cuts the gesture.
+                                 A question or a complaint is not a refusal; an explicit one is, and then the instruction is spent until repeated
+  crumble/prompt.py              authority order: the user's established place, details and things now outrank the sheet's default world; "the truth" is qualified the same way; the character disagrees OPENLY, never silently;
+                                 world and instruction blocks go last in the private background, the instruction in force and the answer-from-state note go in the end-of-prompt tail
+  crumble/llm.py                 derives both every turn; checks them in the attempt loop (instructions and indoor weather: cut when enough is left, else regenerate; renamed place and vanished object: regenerate);
+                                 last-resort cut when attempts run out; memory veto also drops memories that put the story in the character's own world; reports best["wstate"]
+  crumble/ambience.py            warehouse/factory/hangar/bunker; "We're inside / outside" counts as moving there; indoor weather caught in any wording per sentence, with roof/window/muffled/drumming allowed;
+                                 env_indoors is a hard rule that is repaired, not only flagged
+  crumble/rp/interpret.py        plain scene-setting statements ("We're inside a warehouse", "There's one entrance and a red motorcycle outside") are environment events, not the user's speech
+  crumble/scene.py               motorcycle/motorbike/scooter are vehicles; the old ask lines step aside when the instruction block is present
+  crumble/memory.py              summaries are pinned to the place the user set and cleaned of the character's own world
+  tests/test_batman_regression.py, tests/test_world_directives.py, tests/golden/   46 tests: the three logged failures, the whole log replayed turn by turn, and what must NOT be flagged
+                                 (python -m unittest tests.test_batman_regression tests.test_world_directives)
+
+ROLEPLAY RELIABILITY: a scene ledger, answers that fit the question, an engine that stays quiet when the scene needs it
+Drop these over your project (same relative paths), delete the __pycache__ folders, restart. Nothing to configure (params.scene=false switches the ledger off).
+
+  WHY IT DRIFTED (traced through the whole pipeline; the prompt for a scripted farm scene showed it plainly):
+    - nothing held the STATE of the scene. Memory stored moments; the model was left to work out "the bull is still charging, my ankle is sprained, Rex is on the far side of the fence" from raw history
+    - the engine added things of its own on turn counters, with no idea what the scene held: a random weather ("storm" over a quiet farm, told to the model as ESTABLISHED), a scheduled "small thing happens in the world",
+      a joke cue, a random mood ("short-tempered") and the director's random quirks (topic drift, misunderstanding, lie) in the middle of a charging bull and an injured friend
+    - the danger gate only knew weapon words, so a charging animal or a twisted ankle was never "danger"
+    - ambience read "the bull THUNDERING behind" as a thunderstorm, "storms out" as a storm, "lightning reflexes", "rained blows", "freezing in place" as weather
+    - any speech counted as an answer ("well", "right", "i'm", "we"): "Where is the bull now?" was satisfied by "*Rex steps back.* Fine."; a correct answer that did not repeat the word "bull" was flagged as ignored (and cost two extra generations)
+    - a correction ("it's a bull, not a bear") became one prompt sentence; the wrong word stayed in history, memory and the chronicle and kept flowing back
+    - only the USER's self-claims were kept apart; the character's own facts had no owner, and memory lines for first-person narration read "Tonoy vault the fence but twist Tonoy's ankle"
+
+  crumble/scene.py          NEW  the scene ledger, derived from the whole chat on every turn (no model call, nothing saved, so edits and rewinds cannot leave it stale): creatures and threats and whether they are
+                                 still there, who is where, who is hurt (and whether it was treated), who holds what, what the user told the character to do, what was never explained, what the user corrected or denied,
+                                 and what each person said about themselves, by owner. block() puts it in the prompt; check() reads a finished reply against it (creature swapped, retired word used,
+                                 the dead acting, an injury ignored, someone in two places); repair() cuts the offending sentence when enough is left; hold() says when the engine must stay quiet
+  crumble/rp/answer.py      NEW  a direct question needs an answer of its shape (where -> a place, when -> a time, why -> a reason, yes/no -> a stance) or an honest "I don't know"; weather talk, chatter and deflection are not answers
+  crumble/rp/validate.py         dodged_question (hard) replaces lexical guessing for questions; generic_atmosphere cuts narration that is only sky and mood
+  crumble/story/__init__.py      hold: no world events, wildlife, jokes, weather remarks or location events while the scene needs attention; a creature the scene has is never replaced by one the engine drew;
+                                 danger also comes from the ledger; the day's weather is now an optional background suggestion, never "established"
+  crumble/director.py            a threat sets the tone ("urgent"), an injury ("concerned"); no random quirks while the scene is held
+  crumble/ambience.py            weather patterns no longer fire on verbs and idioms
+  crumble/llm.py, prompt.py      ledger derived every turn, passed to the engine gates, the prompt (last in the private background: who said what about themselves, then the scene) and the checks;
+                                 retired words are vetoed from memory and chronicle lines; reports best["scene"]
+  crumble/recall/extract.py      first-person narration is stored in the third person with agreeing verbs
+  tools/answer_eval.py, tools/scene_eval.py, tests/test_scene.py   measurements and 49 tests (python -m tools.answer_eval, python -m tools.scene_eval)
+
 MEMORY OVERHAUL: the server reads every message and keeps its own durable copy of the memory
 Drop these over your project (same relative paths), delete the __pycache__ folders, restart. Nothing to configure; existing chats keep their memories.
 

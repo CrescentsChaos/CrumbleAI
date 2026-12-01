@@ -110,14 +110,59 @@ def _ph(name, user, char):
     return en._ph(name, user, char)
 
 
+_IRR3 = {"have": "has", "do": "does", "go": "goes", "be": "is"}
+_PAST_IRR = set("took went ran came saw gave got made said told thought knew felt left kept held stood sat fell rose drew threw caught hit hid ate drank swam began broke chose drove flew forgot found grew heard led lost met paid put read rode sang sent shot shut slept spoke spent struck swung taught tore understood woke wore won wrote".split())
+
+
+def _verb3(v):
+    lv = v.lower()
+    if lv in _IRR3:
+        return _IRR3[lv]
+    if lv in _PAST_IRR or lv.endswith("ed") or lv.endswith("s") and not lv.endswith("ss"):
+        return v
+    if re.search(r"(?:s|x|z|ch|sh|o)$", lv):
+        return v + "es"
+    if re.search(r"[^aeiou]y$", lv):
+        return v[:-1] + "ies"
+    return v + "s"
+
+
+def _agree(s, sp):
+    """'I vault the fence but twist my ankle' with the speaker's name in for 'I': the verbs take the third person ('Tonoy vaults the fence but twists ...')."""
+    from ..rp.interpret import ACTION_VERBS
+    s = re.sub(r"\bI'm\b", f"{sp} is", s)
+    s = re.sub(r"\bI've\b", f"{sp} has", s)
+    s = re.sub(r"\bI'll\b", f"{sp} will", s)
+    s = re.sub(r"\bI'd\b", f"{sp} would", s)
+    s = re.sub(r"\bI am\b", f"{sp} is", s)
+    s = re.sub(r"\bI have\b", f"{sp} has", s)
+    s = re.sub(r"\bI (?:do not|don't)\b", f"{sp} does not", s)
+
+    aux = {"will", "would", "can", "could", "should", "may", "might", "must", "shall", "had", "was", "were", "is", "are", "am", "did", "does", "do", "has", "have", "also", "just", "then", "never", "always",
+           "still", "quickly", "slowly", "carefully", "really", "almost", "nearly", "already", "now", "not", "cannot", "can't", "couldn't", "wouldn't", "didn't"}
+
+    def first(m):
+        w = m.group(1)
+        return f"{sp} {w}" if w.lower() in aux else f"{sp} {_verb3(w)}"
+    s = re.sub(r"\bI\s+([A-Za-z']+)", first, s)
+    func = {"the", "a", "an", "my", "his", "her", "their", "its", "this", "that", "to", "of", "in", "on", "at", "by", "for", "with", "from", "up", "down", "out", "into", "over", "under", "it", "he", "she", "they",
+            "we", "you", "i", "and", "but", "or", "then", "not", "no"}
+
+    def more(m):
+        w, nxt = m.group(2), m.group(3)
+        looks = w.lower() in ACTION_VERBS or (w.lower() not in func and w.isalpha() and not re.search(r"(?:ed|ing|ly)$", w.lower()) and nxt.lower() in ("the", "a", "an", "my", "his", "her", "their", "up", "down", "out", "over", "into", "to", "it", "him", "them", "at", "on", "for"))
+        return f"{m.group(1)}{_verb3(w) if looks else w} {nxt}"
+    return re.sub(r"(\b(?:and|but|then|,)\s+)([a-z]+)\s+([A-Za-z]+)", more, s) if f"{sp} " in s else s
+
+
 def _third(s, speaker, other):
     """First and second person -> names, so a stored line never says 'me' or 'you' (the model must not mix the two people up)."""
     sp, ot = speaker or "someone", other or "the other person"
-    subs = [(r"\bI'm\b", f"{sp} is"), (r"\bI've\b", f"{sp} has"), (r"\bI'll\b", f"{sp} will"), (r"\bI'd\b", f"{sp} would"), (r"\bI\b", sp), (r"\bmyself\b", sp),
-            (r"\bmy\b", f"{sp}'s"), (r"\bmine\b", f"{sp}'s"), (r"\bme\b", sp), (r"\byou're\b", f"{ot} is"), (r"\byou'll\b", f"{ot} will"), (r"\byou've\b", f"{ot} has"),
+    s = _agree(s, sp)
+    subs = [(r"\bmyself\b", sp), (r"\bmy\b", f"{sp}'s"), (r"\bmine\b", f"{sp}'s"), (r"\bme\b", sp), (r"\byou're\b", f"{ot} is"), (r"\byou'll\b", f"{ot} will"), (r"\byou've\b", f"{ot} has"),
             (r"\byour\b", f"{ot}'s"), (r"\byours\b", f"{ot}'s"), (r"\byourself\b", ot), (r"\byou\b", ot)]
     for rx, rep in subs:
-        s = re.sub(rx, rep, s, flags=re.I if rx not in (r"\bI\b",) else 0)
+        s = re.sub(rx, rep, s, flags=re.I)
     return s
 
 

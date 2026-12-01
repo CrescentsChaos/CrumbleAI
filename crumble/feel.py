@@ -7,6 +7,7 @@ Nothing here is saved."""
 import time
 
 from .config import EMO
+from .rp.interpret import public_text
 from .personality import dynamics, profile_for, stimulus
 
 WHY = (("triggers", "a sore spot"), ("boundary", "crossing a line"), ("hostile", "harsh words"), ("dismissive", "being brushed off"),
@@ -25,7 +26,7 @@ def peek(c, st, text):
         prof = profile_for(c)
     except Exception:
         prof = None
-    stim = stimulus.read(text, prof)
+    stim = stimulus.read(public_text(text), prof)
     tags = list(stim.get("tags") or [])
     hit = bool(stim.get("triggers") or stim.get("boundary"))
     why = next((w for k, w in WHY if stim.get(k) and (stim[k] if isinstance(stim[k], list) else stim[k] >= .5)), "")

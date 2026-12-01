@@ -37,7 +37,8 @@ NEGW = re.compile(r"(?:don't|do not|dont|never|won't|will not|wouldn't|would not
 
 def classify(text, combat=False, romance=True):
     """Guess which action a message performs. Spoken lines (inside quotes) only count for the few acts that can be spoken."""
-    full = " ".join((text or "").lower().split())
+    from .interpret import public_text      # an (ooc: ...) aside or a private thought ("*I could kiss her*") is not an attempt
+    full = " ".join(public_text(text or "").lower().split())
     narr = re.sub(r'["“][^"”“]*["”]', " ", full)
     stars = " ".join(re.findall(r"\*([^*]+)\*", narr))
     scope = stars if stars else narr      # with *actions* only the actions count; plain chat needs an explicit "I ..." (so "he convinced me" starts nothing)

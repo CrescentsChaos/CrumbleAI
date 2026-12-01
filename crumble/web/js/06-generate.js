@@ -43,7 +43,7 @@ async function gen(kind='reply',spk,cue,vis){
   body={user:uname(),persona:U.persona,history:apiHist(base,ooc),turn:all.length,chat_id:chat.id,reason:kind=='nudge'&&cue&&cue.reason?cue.reason:undefined,kind:kind=='swipe'?'reply':kind,
   from:ooc?0:U.track&&s.summary?Math.max(0,Math.min(all.slice(0,s.sumUpto).filter(m=>!m.ooc).length,ic.length-2)):0,state:U.track?ms:{},scene:chat.cfg.scene,
   clock:U.timeaware?clock():'',story_start:chat.cfg.start||'',gap_s:gap,rp:{on:U.rp!='off',state:chat.rp||{},fx:lastU?.fx||'',cfg:rpCfg(),uskills:U.uskills||'',ugear:U.ugear||''},
-  place:placeSpec(),doing:doingMap(),present:sceneOn()?presentIds():undefined,params:{...P,quick:U.quick,fast:U.fast!==false,stream:!!U.stream,think:U.think,actions:U.actions,mode:chat.cfg.mode,length:chat.cfg.length,realism:U.realism,natural:U.natural,pers:persCfg(),mem:memCfg(),story:storyCfg(),dyn:dynCfg(),past:U.past!==false&&!chat.cfg.fresh}};
+  place:placeSpec(),doing:doingMap(),present:sceneOn()?presentIds():undefined,params:{...P,quick:U.quick,ground:U.ground!==false,fast:U.fast!==false,stream:!!U.stream,think:U.think,actions:U.actions,mode:chat.cfg.mode,length:chat.cfg.length,realism:U.realism,natural:U.natural,pers:persCfg(),mem:memCfg(),story:storyCfg(),dyn:dynCfg(),past:U.past!==false&&!chat.cfg.fresh}};
  body.ooc=ooc?{kind:lastO?.ooc||'discuss',notes:oocActive(all,'reply').filter(n=>n.oid!=lastO?.oid)}:{notes:oocActive(all,kind)};
  if(kind=='swipe'&&last)body.avoid=(last.sw?last.sw.map(x=>x.content):[last.content]).filter(Boolean);
  if(G){body.group=G.id;body.speaker=sp.id;body.cue=cue||{};body.circle=circ();body.affs=affMap();body.rom=romMap()}else if(vis){body.char=apiChar(sp);body.visit={main:cur.id,why:vis.why}}else body.char=apiChar();

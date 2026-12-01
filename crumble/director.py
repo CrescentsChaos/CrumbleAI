@@ -21,6 +21,7 @@ import re
 
 from .config import CH, US
 from .personality import profile_for, stimulus
+from .rp.interpret import public_text
 from .textutil import THINK, human_gap
 
 LEVELS = {0: 0.0, 1: .12, 2: .24, 3: .38}        # chance that a reply carries a quirk at all
@@ -33,6 +34,7 @@ TONES = {
     "tender": "soft and tender", "irritated": "short-tempered, a bit irritated", "curious": "curious and interested", "wry": "wry, amused at the situation",
     "excited": "excited, quick, a little breathless", "guarded": "guarded and careful", "melancholic": "quiet and a little sad",
     "flustered": "flustered and self-conscious", "blunt": "blunt and matter-of-fact", "mellow": "relaxed and unhurried",
+    "urgent": "alert, urgent, focused on what is happening right now", "concerned": "concerned, attentive to who is hurt",
 }
 MOOD_TONES = {   # mood word -> tones it favours
     "happy": ["warm", "playful", "excited"], "excited": ["excited", "playful"], "playful": ["playful", "teasing"], "amused": ["wry", "teasing", "playful"],
@@ -124,7 +126,7 @@ def ends_with_question(text):
 
 def read_user(text):
     """What the user's last message is, in the few ways that matter here."""
-    t = _body(text)
+    t = _body(public_text(text))
     s = stimulus.tone(t)
     tags = [k for k in ("hostile", "kind", "praise", "vulnerable", "challenge", "apology", "flirt", "dismissive") if s.get(k, 0) >= .5]
     n = len(_words(t))
@@ -183,7 +185,7 @@ def pick_length(rng, u, dials, mode, recent_classes, setting):
 
 
 def pick_tone(rng, mood, tags, dials, recent_tones):
-    w = {t: .35 for t in TONES}
+    w = {t: .35 for t in TONES if t not in ("urgent", "concerned")}      # those two are set only by the state of the scene
     for i, t in enumerate(MOOD_TONES.get(re.sub(r"[^a-z]", "", str(mood or "neutral").lower()), MOOD_TONES["neutral"])):
         w[t] += 3.0 - .6 * i
     for tag in tags:
@@ -297,7 +299,7 @@ def topic_seeds(c, st, hist, chron=None, rng=None, limit=3):
     return seeds[:limit]
 
 
-def plan(c, st, hist, *, mode="story", length="auto", level=2, turn=0, key="", variant=0, kind="reply", chron=None, group=False):
+def plan(c, st, hist, *, mode="story", length="auto", level=2, turn=0, key="", variant=0, kind="reply", chron=None, group=False, scene=None):
     """-> {band, len, tone, quirk, block, tail, dyn} for this reply. `hist` is the in-character chat so far (the last message is the user's)."""
     level = max(0, min(3, int(level)))
     if level == 0 or kind in ("continue",):
@@ -312,8 +314,10 @@ def plan(c, st, hist, *, mode="story", length="auto", level=2, turn=0, key="", v
     rcls = [len_class(t, mode) for t in own_texts]
     ln = pick_length(rng, u, dials, mode, rcls, length)
     tone = pick_tone(rng, (st or {}).get("mood"), u["tags"], dials, [d.get("tone") for d in recent if d.get("tone")])
+    if scene and scene.get("tone") in TONES:
+        tone = scene["tone"]            # a charging bull or an injured friend sets the tone, not a random mood draw
     users = [len(_words(m.get("content"))) for m in hist if m.get("role") == "user"]
-    quirk, why = (None, "") if kind not in ("reply", "nudge") else pick_quirk(rng, level, u, dials, c, st, recent, mode, group, users)
+    quirk, why = (None, "") if (kind not in ("reply", "nudge") or (scene and scene.get("hold"))) else pick_quirk(rng, level, u, dials, c, st, recent, mode, group, users)
     seed = ""
     if quirk == "topic":
         s = topic_seeds(c, st, hist, chron, rng, 2)

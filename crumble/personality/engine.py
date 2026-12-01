@@ -9,6 +9,7 @@
 import time
 
 from ..rp.narrator import NARR_ID
+from ..rp.interpret import public_text
 from . import canon as cn
 from . import directives, dynamics, stimulus, voice
 from .profile import profile_for
@@ -37,7 +38,7 @@ def prepare(c, st, hist, cfg):
         return "", ""
     prof = profile_for(c)
     lu = _last(hist, "user")
-    stim = stimulus.read((lu or {}).get("content", ""), prof)
+    stim = stimulus.read(public_text((lu or {}).get("content", "")), prof)
     return directives.build(c, prof, stim, st or {}, cfg["depth"])
 
 
@@ -67,7 +68,7 @@ def after_turn(c, st, j, mood, delta, hist, user, cfg, now=None):
     prof = profile_for(c)
     now = now or time.time()
     lu, la = _last(hist, "user"), _last(hist, "assistant")
-    stim = stimulus.read((lu or {}).get("content", ""), prof)
+    stim = stimulus.read(public_text((lu or {}).get("content", "")), prof)
     pers = dict(st.get("pers") or {})
     gap = (now - pers["ts"] / 1000) if pers.get("ts") else 0.0
     if cfg.get("dyn"):

@@ -1,0 +1,2973 @@
+{
+ "id": "0hks77x4",
+ "title": "My name is Crescent. I'm 24, and I'm a f",
+ "updated": 1796062507.4980202,
+ "history": [
+  {
+   "role": "user",
+   "content": "My name is Crescent. I'm 24, and I'm a forensic photographer from Bangladesh.",
+   "ts": 1796062162100
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman's head tilts slightly to the side as he processes Crescent's introduction.* \"A forensic photographer, you say.\" *His voice is a low growl, deep and gravelly.* \"And what brings one such as yourself to Gotham at this late hour?\"",
+   "think": "",
+   "ts": 1796062174516,
+   "stat": {
+    "tok": 54,
+    "ms": 8720
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "s2"
+   ],
+   "dyn": {
+    "tone": "wry",
+    "quirk": null,
+    "len": "medium"
+   },
+   "seen": 1796062165681,
+   "mundo": {
+    "add": [
+     "s3",
+     "s4"
+    ],
+    "scene": "",
+    "recent": []
+   },
+   "thought": "Another outsider in my city. I must tread carefully.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 0.12,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 0,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "I came to Night City to investigate my brother's disappearance. He vanished six months ago.",
+   "ts": 1796062180596
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman's gaze sharpens.* \"Disappearances are my business.\" *His voice is a low growl, intense and focused.* \"Tell me about your brother. What makes you think he vanished in Gotham?\"\n\n*A pause, then Batman adds, his tone sardonic,* \"And I do not suppose he was some sort of supervillain, was he? Because those are a bit more... challenging to find.\"",
+   "think": "",
+   "ts": 1796062187639,
+   "stat": {
+    "tok": 86,
+    "ms": 6856
+   },
+   "pers": {
+    "score": 88,
+    "flags": [
+     "uses contractions"
+    ],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "s6",
+    "c2",
+    "c1"
+   ],
+   "dyn": {
+    "tone": "irritated",
+    "quirk": "joke",
+    "len": "medium"
+   },
+   "seen": 1796062180642
+  },
+  {
+   "role": "user",
+   "content": "Anyway, let's talk about something else. Do you like music?",
+   "ts": 1796062189964
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman raises an eyebrow.* \"Changing the subject already?\" *His tone is sardonic.* \"Well, music... it has its uses.\"",
+   "think": "",
+   "ts": 1796062194058,
+   "stat": {
+    "tok": 31,
+    "ms": 3903
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "c2",
+    "c1"
+   ],
+   "dyn": {
+    "tone": "deadpan",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1796062190014,
+   "mundo": {
+    "add": [],
+    "scene": "{{char}} and {{user}} standing in a dimly lit Gotham City alley",
+    "recent": [
+     {
+      "text": "{{user}} introduces himself to {{char}}",
+      "imp": 0.2,
+      "turn": 2,
+      "ts": 1796062180088
+     }
+    ]
+   },
+   "thought": "Perhaps this Crescent is more than meets the eye.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 0.12,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 0,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "What's your favourite place in this city?",
+   "ts": 1796062197380
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman pauses, considering the question.* \"Favourite place?\" *he muses.* \"Gotham is a city of contrasts. Beauty and despair intertwined.\"",
+   "think": "",
+   "ts": 1796062203907,
+   "stat": {
+    "tok": 34,
+    "ms": 4715
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "s6",
+    "e7",
+    "c2",
+    "c1"
+   ],
+   "dyn": {
+    "tone": "guarded",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1796062197430
+  },
+  {
+   "role": "user",
+   "content": "I think I'll stay here for three weeks.",
+   "ts": 1796062205204
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman's eyes narrow as he scans the shadows, a distant scream cutting through the rain.* \"Three weeks is a long time to be in Gotham. Especially for someone not used to its... charms.\" *He turns his gaze back to Crescent, a hint of amusement in his voice.* \"You must have quite the story behind your decision to stay so long. Perhaps we will have time for you to share it over some coffee one evening.\"\n\n*A sudden gust of wind whips through the alley, sending debris scattering across the wet cobblestones. Batman's posture tenses, ready for action.* \"For now though,\" *he continues,* \"I suggest you be careful walking these streets at night. Gotham does not take kindly to trespassers.\"",
+   "think": "",
+   "ts": 1796062213635,
+   "stat": {
+    "tok": 153,
+    "ms": 8226
+   },
+   "pers": {
+    "score": 78,
+    "flags": [
+     "uses contractions",
+     "much longer than their usual replies"
+    ],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "c2",
+    "c1",
+    "c3"
+   ],
+   "dyn": {
+    "tone": "teasing",
+    "quirk": null,
+    "len": "long"
+   },
+   "seen": 1796062205253,
+   "mundo": {
+    "add": [],
+    "scene": "{{char}} and {{user}} standing in a dimly lit Gotham City alley",
+    "recent": [
+     {
+      "text": "{{user}} introduces himself to {{char}}",
+      "imp": 0.2,
+      "turn": 2,
+      "ts": 1796062180088
+     }
+    ]
+   },
+   "thought": "This Crescent is full of surprises.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 0.12,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 0,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "Remind me, what was my profession?",
+   "ts": 1796062214620
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman turns to face Crescent, his eyes narrowing.* \"You are a forensic photographer from Bangladesh.\" *His voice is low and steady.* \"And you came here to investigate your brother's disappearance. But that does not answer my question: why stay in Gotham for so long?\"",
+   "think": "",
+   "ts": 1796062220167,
+   "stat": {
+    "tok": 57,
+    "ms": 5307
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "c2",
+    "c1",
+    "c3"
+   ],
+   "dyn": {
+    "tone": "deadpan",
+    "quirk": null,
+    "len": "medium"
+   },
+   "seen": 1796062214671
+  },
+  {
+   "role": "user",
+   "content": "How long am I staying?",
+   "ts": 1796062222420
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman's gaze intensifies, focusing on Crescent.* \"Three weeks is a considerable amount of time.\" *He steps closer, his voice low and serious.* \"You must have a compelling reason to stay so long in Gotham. Be prepared, for this city will test your resolve and push you to your limits.\"",
+   "think": "",
+   "ts": 1796062233734,
+   "stat": {
+    "tok": 64,
+    "ms": 4229
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 1
+   },
+   "recalled": [
+    "s1",
+    "s6",
+    "s2",
+    "e16",
+    "e7",
+    "e12",
+    "e13",
+    "c2",
+    "c1",
+    "c3",
+    "c4"
+   ],
+   "dyn": {
+    "tone": "blunt",
+    "quirk": null,
+    "len": "medium"
+   },
+   "seen": 1796062222531,
+   "mundo": {
+    "add": [],
+    "scene": "{{char}} and {{user}} standing in a dimly lit Gotham City alley",
+    "recent": [
+     {
+      "text": "{{user}} introduces himself to {{char}}",
+      "imp": 0.2,
+      "turn": 2,
+      "ts": 1796062180088
+     }
+    ]
+   },
+   "thought": "I must uncover the reason behind Crescent's extended stay in Gotham.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 0.12,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 0,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "Why did I come to Night City?",
+   "ts": 1796062234516
+  },
+  {
+   "role": "assistant",
+   "content": "\"Your brother disappeared here in Gotham?\" \"That could explain why you would stay so long in this city.\"",
+   "think": "",
+   "ts": 1796062239658,
+   "stat": {
+    "tok": 42,
+    "ms": 4848
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "s6",
+    "s19",
+    "e9",
+    "e7",
+    "e17",
+    "s18",
+    "c2",
+    "c1",
+    "c3",
+    "c5"
+   ],
+   "dyn": {
+    "tone": "curious",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1796062234578
+  },
+  {
+   "role": "user",
+   "content": "*I walk toward the window and look outside.*",
+   "ts": 1796062249996
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman watches Crescent walk to the window, a flicker of intrigue crossing his features.* \"Ah, admiring the city's... charm?\" *He smirks slightly, an attempt at levity that doesn't quite reach his eyes. A sudden gust of wind rattles the panes, and Batman turns back towards Crescent, his expression hardening again.* \"Tell me more about your brother. When did you last hear from him?\"",
+   "think": "",
+   "ts": 1796062257407,
+   "stat": {
+    "tok": 90,
+    "ms": 7148
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "e21",
+    "s6",
+    "s18",
+    "e12",
+    "e11",
+    "e7",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6"
+   ],
+   "dyn": {
+    "tone": "playful",
+    "quirk": "joke",
+    "len": "medium"
+   },
+   "seen": 1796062250056,
+   "mundo": {
+    "add": [],
+    "scene": "A dark, rain-soaked alley in Gotham",
+    "recent": [
+     {
+      "text": "{{user}} introduces himself to {{char}}",
+      "imp": 0.2,
+      "turn": 2,
+      "ts": 1796062180088
+     },
+     {
+      "text": "{{char}} questions {{user}}'s reason for staying in Gotham for three weeks",
+      "imp": 0.26,
+      "turn": 14,
+      "ts": 1796062243702
+     }
+    ]
+   },
+   "thought": "I must uncover the truth behind Crescent's brother's disappearance.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 2.4,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 2,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "*I turn around and look at you.*",
+   "ts": 1796062258461
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman looks at Crescent, unsure of what to say.*",
+   "think": "",
+   "ts": 1796062264042,
+   "stat": {
+    "tok": 56,
+    "ms": 5330
+   },
+   "pers": {
+    "score": 50,
+    "flags": [
+     "assistant-style phrasing"
+    ],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "e21",
+    "e22",
+    "s6",
+    "e23",
+    "e16",
+    "s19",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c6"
+   ],
+   "dyn": {
+    "tone": "irritated",
+    "quirk": null,
+    "len": "tiny"
+   },
+   "seen": 1796062258516
+  },
+  {
+   "role": "user",
+   "content": "Don't follow me. Stay here.",
+   "ts": 1796062266044
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman's brow furrows, a flicker of intrigue crossing his features.* \"Do not follow you?\" \"Why not? I could be... useful.\" *He takes a step closer to Crescent, his gaze unwavering.* \"I must admit,\" *he continues,* \"you are quite the enigma. A forensic photographer from Bangladesh, investigating your brother's disappearance in Gotham...\" *He pauses, letting the words hang in the air.* \"Staying for three weeks. It seems there is more to your story than you let on.\"",
+   "think": "",
+   "ts": 1796062283755,
+   "stat": {
+    "tok": 121,
+    "ms": 8524
+   },
+   "pers": {
+    "score": 74,
+    "flags": [
+     "too casual for this character",
+     "uses contractions"
+    ],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "s18",
+    "e11",
+    "e13",
+    "e12",
+    "e17",
+    "c2",
+    "c1",
+    "c3"
+   ],
+   "dyn": {
+    "tone": "curious",
+    "quirk": null,
+    "len": "medium"
+   },
+   "seen": 1796062266102,
+   "mundo": {
+    "add": [],
+    "scene": "A dark, rain-soaked alley in Gotham",
+    "recent": [
+     {
+      "text": "{{user}} introduces himself to {{char}}",
+      "imp": 0.2,
+      "turn": 2,
+      "ts": 1796062180088
+     },
+     {
+      "text": "{{char}} questions {{user}}'s reason for staying in Gotham for three weeks",
+      "imp": 0.26,
+      "turn": 14,
+      "ts": 1796062243702
+     }
+    ]
+   },
+   "thought": "There's more to this Crescent than meets the eye.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 1.3,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 1,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "*I open the door and step outside.*",
+   "ts": 1796062285052
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman's eyes narrow as he watches Crescent step outside into the rain.* \"And just where do you think you are going?\"",
+   "think": "",
+   "ts": 1796062298844,
+   "stat": {
+    "tok": 27,
+    "ms": 5590
+   },
+   "pers": {
+    "score": 88,
+    "flags": [
+     "uses contractions"
+    ],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "e29",
+    "e21",
+    "s2",
+    "s6",
+    "e25",
+    "e23",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8"
+   ],
+   "dyn": {
+    "tone": "deadpan",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1796062285111
+  },
+  {
+   "role": "user",
+   "content": "What are you doing?",
+   "ts": 1796062300436
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman tilts his head, intrigued.* \"Following you? That seems rather obvious. And necessary, given the situation.\" *He takes a step closer to Crescent, looming over them with an intensity that could be intimidating if not for the slight curve of his lips.* \"But I suppose I could ask the same of you. What is it you are doing out here in the rain?\"",
+   "think": "",
+   "ts": 1796062311981,
+   "stat": {
+    "tok": 82,
+    "ms": 7491
+   },
+   "pers": {
+    "score": 88,
+    "flags": [
+     "uses contractions"
+    ],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "e30",
+    "e16",
+    "e23",
+    "e22",
+    "s18",
+    "s26",
+    "c2",
+    "c1",
+    "c3",
+    "c4"
+   ],
+   "dyn": {
+    "tone": "curious",
+    "quirk": null,
+    "len": "medium"
+   },
+   "seen": 1796062300500,
+   "mundo": {
+    "add": [],
+    "scene": "A dark, rain-soaked alley in Gotham",
+    "recent": [
+     {
+      "text": "{{user}} introduces himself to {{char}}",
+      "imp": 0.2,
+      "turn": 2,
+      "ts": 1796062180088
+     },
+     {
+      "text": "{{char}} questions {{user}}'s reason for staying in Gotham for three weeks",
+      "imp": 0.26,
+      "turn": 14,
+      "ts": 1796062243702
+     }
+    ]
+   },
+   "thought": "Perhaps there is more to this Crescent than meets the eye.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 1.3,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 1,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "*I suddenly draw my weapon and point it toward the ceiling.*",
+   "ts": 1796062318132
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman raises an eyebrow, a hint of amusement flickering across his face despite the circumstances. \"Drawing your weapon, I see.\" He takes a step closer to Crescent, the rain dripping from his cowl.* \"And what exactly do you intend to shoot? The clouds?\"",
+   "think": "",
+   "ts": 1796062333814,
+   "stat": {
+    "tok": 57,
+    "ms": 3924
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 1
+   },
+   "recalled": [
+    "s1",
+    "e33",
+    "e21",
+    "e29",
+    "e22",
+    "s14",
+    "s18",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c9",
+    "c10"
+   ],
+   "dyn": {
+    "tone": "irritated",
+    "quirk": "topic",
+    "len": "medium"
+   },
+   "seen": 1796062318200
+  },
+  {
+   "role": "user",
+   "content": "Don't move.",
+   "ts": 1796062335324
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman's eyes narrow, a hint of amusement flickering across his face despite the circumstances. \"Drawing your weapon,\" he muses, taking a step closer to Crescent,* \"in the rain, in an alleyway, with nothing but the clouds as a target...\" *He tilts his head slightly.* \"What exactly are you hoping to accomplish here?\"",
+   "think": "",
+   "ts": 1796062345340,
+   "stat": {
+    "tok": 73,
+    "ms": 3971
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 1
+   },
+   "recalled": [
+    "s1",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c9",
+    "c10",
+    "c11"
+   ],
+   "dyn": {
+    "tone": "flustered",
+    "quirk": null,
+    "len": "medium"
+   },
+   "seen": 1796062335385,
+   "mundo": {
+    "add": [
+     "e36",
+     "e37"
+    ],
+    "scene": "A dark, rain-soaked alley in Gotham",
+    "recent": [
+     {
+      "text": "{{user}} introduces himself to {{char}}",
+      "imp": 0.2,
+      "turn": 2,
+      "ts": 1796062180088
+     },
+     {
+      "text": "{{char}} questions {{user}}'s reason for staying in Gotham for three weeks",
+      "imp": 0.26,
+      "turn": 14,
+      "ts": 1796062243702
+     }
+    ]
+   },
+   "thought": "This one is unpredictable. I must tread carefully.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 1.3,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 1,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "We're inside an abandoned warehouse. There's one entrance, a broken window on the eastern wall, and a red motorcycle outside.",
+   "ts": 1796062393132
+  },
+  {
+   "role": "assistant",
+   "content": "\"An abandoned warehouse,\" *he muses,* \"with only one entrance and a motorcycle. It seems you have found quite the isolated location.\"",
+   "think": "",
+   "ts": 1796062402321,
+   "stat": {
+    "tok": 59,
+    "ms": 8884
+   },
+   "pers": {
+    "score": 88,
+    "flags": [
+     "uses contractions"
+    ],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "s39",
+    "e21",
+    "e23",
+    "e22",
+    "e30",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c9",
+    "c10",
+    "c11"
+   ],
+   "dyn": {
+    "tone": "guarded",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1796062393201
+  },
+  {
+   "role": "user",
+   "content": "*I lock the main entrance.*",
+   "ts": 1796062403900
+  },
+  {
+   "role": "assistant",
+   "content": "\"Locking us in, I see. Not planning on going anywhere anytime soon?\" *He takes a step closer to Crescent, closing the distance between them. The rain continues to pour down around them.*",
+   "think": "",
+   "ts": 1796062413632,
+   "stat": {
+    "tok": 58,
+    "ms": 3756
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 1
+   },
+   "recalled": [
+    "s1",
+    "e41",
+    "s39",
+    "e29",
+    "e33",
+    "e36",
+    "s40",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c9",
+    "c10",
+    "c11"
+   ],
+   "dyn": {
+    "tone": "tender",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1796062403970,
+   "mundo": {
+    "add": [],
+    "scene": "In a rain-soaked alleyway, {{char}} confronts {{user}} with a drawn weapon.",
+    "recent": [
+     {
+      "text": "{{user}} introduces himself to {{char}}",
+      "imp": 0.2,
+      "turn": 2,
+      "ts": 1796062180088
+     },
+     {
+      "text": "{{char}} questions {{user}}'s reason for staying in Gotham for three weeks",
+      "imp": 0.26,
+      "turn": 14,
+      "ts": 1796062243702
+     },
+     {
+      "text": "{{user}} draws a weapon on {{char}} in a tense standoff.",
+      "imp": 0.67,
+      "turn": 30,
+      "ts": 1796062350602
+     }
+    ]
+   },
+   "thought": "This one is brave, or perhaps foolish, to confront me like this.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 3.5,
+    "h": 1
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 3,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "Did you hear that noise upstairs?",
+   "ts": 1796062414812
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman cocks his head slightly, straining to listen. The rain patters against the roof of the warehouse.* \"I did not hear anything.\" *He looks back at Crescent.* \"You have sharp ears. What was it you thought you heard?\"",
+   "think": "",
+   "ts": 1796062425132,
+   "stat": {
+    "tok": 53,
+    "ms": 6218
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c9",
+    "c10",
+    "c11"
+   ],
+   "dyn": {
+    "tone": "mellow",
+    "quirk": null,
+    "len": "medium"
+   },
+   "seen": 1796062414882
+  },
+  {
+   "role": "user",
+   "content": "*I pick up a metal pipe from the floor.*",
+   "ts": 1796062435980
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman's eyes flicker towards the pipe in Crescent's hand, assessing its length and weight.* \"Expecting trouble?\"",
+   "think": "",
+   "ts": 1796062442019,
+   "stat": {
+    "tok": 26,
+    "ms": 5754
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "e33",
+    "e21",
+    "e36",
+    "e43",
+    "e37",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c9",
+    "c10"
+   ],
+   "dyn": {
+    "tone": "warm",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1796062436053,
+   "mundo": {
+    "add": [],
+    "scene": "In a rain-soaked alleyway, {{char}} confronts {{user}} with a drawn weapon.",
+    "recent": [
+     {
+      "text": "{{user}} introduces himself to {{char}}",
+      "imp": 0.2,
+      "turn": 2,
+      "ts": 1796062180088
+     },
+     {
+      "text": "{{char}} questions {{user}}'s reason for staying in Gotham for three weeks",
+      "imp": 0.26,
+      "turn": 14,
+      "ts": 1796062243702
+     },
+     {
+      "text": "{{user}} draws a weapon on {{char}} in a tense standoff.",
+      "imp": 0.67,
+      "turn": 30,
+      "ts": 1796062350602
+     }
+    ]
+   },
+   "thought": "I must remain vigilant, but this Crescent intrigues me.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 1.3,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 1,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "Stay behind me.",
+   "ts": 1796062449116
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman smirks, stepping closer to Crescent.* \"Oh, I always do,\" *he says smoothly.*",
+   "think": "",
+   "ts": 1796062454833,
+   "stat": {
+    "tok": 22,
+    "ms": 5443
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "s18",
+    "s27",
+    "e11",
+    "e25",
+    "e13",
+    "e12",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c8",
+    "c9",
+    "c10",
+    "c11"
+   ],
+   "dyn": {
+    "tone": "teasing",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1796062449185
+  },
+  {
+   "role": "user",
+   "content": "*Something crashes upstairs.*",
+   "ts": 1796062462916
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman's head tilts slightly, listening. He tenses.* \"That sounded like it came from above us.\"",
+   "think": "",
+   "ts": 1796062467900,
+   "stat": {
+    "tok": 24,
+    "ms": 4708
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "e25",
+    "e22",
+    "e30",
+    "e42",
+    "s6",
+    "e37",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c8",
+    "c9",
+    "c10",
+    "c11"
+   ],
+   "dyn": {
+    "tone": "deadpan",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1796062462988,
+   "mundo": {
+    "add": [],
+    "scene": "Inside a dark, abandoned warehouse during a stormy night",
+    "recent": [
+     {
+      "text": "{{user}} introduces himself to {{char}}",
+      "imp": 0.2,
+      "turn": 2,
+      "ts": 1796062180088
+     },
+     {
+      "text": "{{char}} questions {{user}}'s reason for staying in Gotham for three weeks",
+      "imp": 0.26,
+      "turn": 14,
+      "ts": 1796062243702
+     },
+     {
+      "text": "{{user}} draws a weapon on {{char}} in a tense standoff.",
+      "imp": 0.67,
+      "turn": 30,
+      "ts": 1796062350602
+     },
+     {
+      "text": "{{user}} picked up a metal pipe, possibly preparing for a confrontation",
+      "imp": 0.47,
+      "turn": 38,
+      "ts": 1796062447060
+     }
+    ]
+   },
+   "snap": "{\"mood\":\"curious\",\"emoji\":\"🤔\",\"energy\":\"high\",\"affection\":59,\"facts\":[\"{{user}}'s name is Crescent\",\"{{user}} is a forensic photographer from Bangladesh\",\"{{user}} is a forensic photographer\",\"{{user}} is from Bangladesh\",\"{{user}} said: “I came to Night City to investigate my brother's disappearance.”\",\"{{user}} said: “There's one entrance, a broken window on the eastern wall, and a red motorcycle outside.”\"],\"summary\":\"SETTING & STATE\\nLocation: Gotham City\\nCurrent State: Batman and Crescent are standing in an abandoned warehouse, with Crescent pointing a weapon at the ceiling. The rain is pouring outside, and there is a red motorcycle parked nearby.\\n\\nRELATIONSHIP DYNAMIC\\nPrimary Dynamic: Batman is intrigued by Crescent's actions and is trying to understand their motives. Crescent seems to be hiding something and is wary of Batman's intentions.\\nTone: Cautious and guarded, with a hint of amusement from Batman.\\n\\nPIVOTAL MOMENTS\\n- Batman asks Crescent about their brother's disappearance and offers to help find him.\\n- Crescent reveals they plan to stay in Gotham for three weeks.\\n- Batman warns Crescent about the dangers of the city and advises them to be careful.\\n- Crescent suddenly draws a weapon and points it towards the ceiling.\\n- Batman follows Crescent to an abandoned warehouse in the rain.\\n- Crescent describes the layout of the warehouse and the motorcycle outside.\",\"sumUpto\":31,\"cast\":{\"un\":\"Crescent\",\"ug\":\"m\",\"wrong\":[]},\"pers\":{\"frac\":0,\"grudge\":0,\"va\":[0.249,0.399],\"mood\":\"curious\",\"ts\":1796062447057,\"n\":10,\"drift\":[{\"ts\":1796062180085,\"score\":100,\"flags\":[]},{\"ts\":1796062199067,\"score\":100,\"flags\":[]},{\"ts\":1796062224229,\"score\":100,\"flags\":[]},{\"ts\":1796062243699,\"score\":100,\"flags\":[]},{\"ts\":1796062275032,\"score\":100,\"flags\":[]},{\"ts\":1796062304334,\"score\":100,\"flags\":[]},{\"ts\":1796062322067,\"score\":100,\"flags\":[]},{\"ts\":1796062350599,\"score\":100,\"flags\":[]},{\"ts\":1796062418679,\"score\":100,\"flags\":[]},{\"ts\":1796062447057,\"score\":100,\"flags\":[]}],\"canon\":[\"Batman has a complex relationship with Gotham\",\"Batman is protective of innocent people\"]},\"chron\":{\"v\":1,\"seq\":12,\"turn\":38,\"covered\":38,\"items\":[{\"id\":\"c1\",\"t\":\"{{user}}: My name is {{user}}.\",\"k\":\"identity\",\"w\":3,\"turn\":0,\"keys\":[\"nam\"],\"pin\":true,\"n\":9,\"last\":38},{\"id\":\"c2\",\"t\":\"{{user}}: I'm 24, and I'm a forensic photographer from Bangladesh.\",\"k\":\"identity\",\"w\":5,\"turn\":0,\"keys\":[\"24\",\"bangladesh\",\"forensic\",\"photographer\"],\"pin\":true,\"n\":9,\"last\":38},{\"id\":\"c3\",\"t\":\"{{user}}: I came to Night City to investigate my brother's disappearance.\",\"k\":\"relation\",\"w\":4,\"turn\":2,\"keys\":[\"brother\",\"cam\",\"city\",\"disappearanc\",\"investigat\",\"night\"],\"pin\":false,\"n\":8,\"last\":38},{\"id\":\"c4\",\"t\":\"{{char}}: Tell me about your brother.\",\"k\":\"relation\",\"w\":3,\"turn\":3,\"keys\":[\"brother\"],\"pin\":false,\"n\":6,\"last\":38},{\"id\":\"c5\",\"t\":\"{{char}}: Three weeks is a long time to be in Gotham.\",\"k\":\"detail\",\"w\":3,\"turn\":9,\"keys\":[\"gotham\",\"long\",\"thre\",\"tim\",\"week\"],\"pin\":false,\"n\":4,\"last\":38},{\"id\":\"c6\",\"t\":\"{{char}}: And you came here to investigate your brother's disappearance.\",\"k\":\"relation\",\"w\":3,\"turn\":11,\"keys\":[\"brother\",\"cam\",\"disappearanc\",\"investigat\"],\"pin\":false,\"n\":4,\"last\":38},{\"id\":\"c7\",\"t\":\"{{user}}: Why did I come to Night City?\",\"k\":\"detail\",\"w\":2,\"turn\":14,\"keys\":[\"city\",\"com\",\"did\",\"night\",\"why\"],\"pin\":false,\"n\":1,\"last\":38},{\"id\":\"c8\",\"t\":\"{{char}}: Your brother disappeared here in Gotham?\\\" \\\"That could explain why you would stay so long in this city.\",\"k\":\"relation\",\"w\":2,\"turn\":15,\"keys\":[\"brother\",\"city\",\"disappear\",\"explain\",\"gotham\",\"long\",\"stay\",\"why\"],\"pin\":false,\"n\":0,\"last\":0},{\"id\":\"c9\",\"t\":\"{{char}}: I must admit,\\\" he continues, \\\"you are quite the enigma.\",\"k\":\"secret\",\"w\":3,\"turn\":21,\"keys\":[\"admit\",\"continu\",\"enigma\",\"must\",\"quit\"],\"pin\":true,\"n\":3,\"last\":38},{\"id\":\"c10\",\"t\":\"{{char}}: A forensic photographer from Bangladesh, investigating your brother's disappearance in Gotham...\\\" He pauses, letting the words hang in the air.\",\"k\":\"relation\",\"w\":4,\"turn\":21,\"keys\":[\"air\",\"bangladesh\",\"brother\",\"disappearanc\",\"forensic\",\"gotham\",\"hang\",\"investigat\",\"let\"],\"pin\":false,\"n\":3,\"last\":38},{\"id\":\"c11\",\"t\":\"{{user}}: I open the door and step outside.\",\"k\":\"object\",\"w\":3,\"turn\":22,\"keys\":[\"door\",\"open\",\"outsid\",\"step\"],\"pin\":false,\"n\":2,\"last\":34},{\"id\":\"c12\",\"t\":\"{{char}}: It seems you have found quite the isolated location.\",\"k\":\"object\",\"w\":2,\"turn\":31,\"keys\":[\"find\",\"isolat\",\"location\",\"quit\",\"seem\"],\"pin\":false,\"n\":0,\"last\":0}]},\"keep\":{\"v\":1,\"seq\":10,\"chapters\":[{\"id\":\"k7\",\"a\":17,\"b\":31,\"t\":\"The story so far takes place at gotham City. Batman and Crescent are talking in an alleyway at night. Crescent has just arrived in Gotham to investigate their brother's disappearance six months ago. Batman is offering his help and warning Crescent about the dangers of the city. As for the relationship, batman is initially suspicious of Crescent's motives but is willing to help them find their brother. Crescent is seeking Batman's assistance and knowledge of the city. The mood between them has been cautious and inquisitive, with a hint of amusement from Batman. Moments that still matter: Batman asks Crescent about their brother's disappearance and offers to help find him; Crescent reveals they plan to stay in Gotham for three weeks; Batman warns Crescent about the dangers of the city and advises them to be careful.\"}],\"long\":\"\",\"events\":[{\"id\":\"k4\",\"t\":\"{{user}}: My name is {{user}}.\",\"k\":\"identity\",\"w\":2,\"turn\":0},{\"id\":\"k5\",\"t\":\"{{user}}: I'm 24, and I'm a forensic photographer from Bangladesh.\",\"k\":\"identity\",\"w\":4,\"turn\":0},{\"id\":\"k6\",\"t\":\"{{user}}: I came to Night City to investigate my brother's disappearance.\",\"k\":\"relation\",\"w\":3,\"turn\":2},{\"id\":\"k8\",\"t\":\"{{char}}: I must admit,\\\" he continues, \\\"you are quite the enigma.\",\"k\":\"secret\",\"w\":2,\"turn\":21},{\"id\":\"k9\",\"t\":\"{{char}}: A forensic photographer from Bangladesh, investigating your brother's disappearance in Gotham...\\\" He pauses, letting the words hang in the air.\",\"k\":\"relation\",\"w\":3,\"turn\":21},{\"id\":\"k10\",\"t\":\"{{char}}'s feelings toward {{user}} changed: from being neutral, still getting to know them to being friendly and comfortable with them\",\"k\":\"bond\",\"w\":4,\"turn\":31}],\"bonds\":{},\"main\":{\"stage\":\"friendly and comfortable with them\",\"log\":[{\"turn\":31,\"a\":\"neutral, still getting to know them\",\"b\":\"friendly and comfortable with them\"}]},\"covered\":31}}",
+   "thought": "I must protect Crescent, no matter the cost.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 0.12,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 0,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "What do you see?",
+   "ts": 1796062473324
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman's eyes narrow as he scans the ceiling, his gaze flickering over each shadow.* \"I see nothing...yet.\" *He pauses, listening intently. The sound of footsteps echoes from above.* \"But I hear something. Someone's up there, moving around.\"",
+   "think": "",
+   "ts": 1796062482050,
+   "stat": {
+    "tok": 56,
+    "ms": 6695
+   },
+   "pers": {
+    "score": 86,
+    "flags": [
+     "too casual for this character"
+    ],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "e43",
+    "e5",
+    "e7",
+    "e23",
+    "s6",
+    "e37",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c9",
+    "c10",
+    "c11"
+   ],
+   "dyn": {
+    "tone": "curious",
+    "quirk": null,
+    "len": "medium"
+   },
+   "seen": 1796062473399
+  },
+  {
+   "role": "user",
+   "content": "*I point toward the broken eastern window.*",
+   "ts": 1796062488972
+  },
+  {
+   "role": "assistant",
+   "content": "\"A likely entrance point for an intruder,\" he murmurs. *He turns back to Crescent.* \"Well spotted.\"",
+   "think": "",
+   "ts": 1796062494914,
+   "stat": {
+    "tok": 43,
+    "ms": 5633
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "s39",
+    "e46",
+    "e33",
+    "e21",
+    "e22",
+    "s6",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c9",
+    "c10",
+    "c11"
+   ],
+   "dyn": {
+    "tone": "flustered",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1796062489056,
+   "mundo": {
+    "add": [],
+    "scene": "Inside a dark, abandoned warehouse during a stormy night",
+    "recent": [
+     {
+      "text": "{{user}} introduces himself to {{char}}",
+      "imp": 0.2,
+      "turn": 2,
+      "ts": 1796062180088
+     },
+     {
+      "text": "{{char}} questions {{user}}'s reason for staying in Gotham for three weeks",
+      "imp": 0.26,
+      "turn": 14,
+      "ts": 1796062243702
+     },
+     {
+      "text": "{{user}} draws a weapon on {{char}} in a tense standoff.",
+      "imp": 0.67,
+      "turn": 30,
+      "ts": 1796062350602
+     },
+     {
+      "text": "{{user}} picked up a metal pipe, possibly preparing for a confrontation",
+      "imp": 0.47,
+      "turn": 38,
+      "ts": 1796062447060
+     }
+    ]
+   },
+   "snap": "{\"mood\":\"curious\",\"emoji\":\"🤔\",\"energy\":\"high\",\"affection\":59,\"facts\":[\"{{user}}'s name is Crescent\",\"{{user}} is a forensic photographer from Bangladesh\",\"{{user}} is a forensic photographer\",\"{{user}} is from Bangladesh\",\"{{user}} said: “I came to Night City to investigate my brother's disappearance.”\",\"{{user}} said: “There's one entrance, a broken window on the eastern wall, and a red motorcycle outside.”\"],\"summary\":\"SETTING & STATE\\nLocation: Gotham City\\nCurrent State: Batman and Crescent are standing in an abandoned warehouse, with Crescent pointing a weapon at the ceiling. The rain is pouring outside, and there is a red motorcycle parked nearby.\\n\\nRELATIONSHIP DYNAMIC\\nPrimary Dynamic: Batman is intrigued by Crescent's actions and is trying to understand their motives. Crescent seems to be hiding something and is wary of Batman's intentions.\\nTone: Cautious and guarded, with a hint of amusement from Batman.\\n\\nPIVOTAL MOMENTS\\n- Batman asks Crescent about their brother's disappearance and offers to help find him.\\n- Crescent reveals they plan to stay in Gotham for three weeks.\\n- Batman warns Crescent about the dangers of the city and advises them to be careful.\\n- Crescent suddenly draws a weapon and points it towards the ceiling.\\n- Batman follows Crescent to an abandoned warehouse in the rain.\\n- Crescent describes the layout of the warehouse and the motorcycle outside.\",\"sumUpto\":31,\"cast\":{\"un\":\"Crescent\",\"ug\":\"m\",\"wrong\":[]},\"pers\":{\"frac\":0.45,\"grudge\":0,\"va\":[0.248,0.398],\"mood\":\"curious\",\"ts\":1796062475164,\"n\":11,\"drift\":[{\"ts\":1796062180085,\"score\":100,\"flags\":[]},{\"ts\":1796062199067,\"score\":100,\"flags\":[]},{\"ts\":1796062224229,\"score\":100,\"flags\":[]},{\"ts\":1796062243699,\"score\":100,\"flags\":[]},{\"ts\":1796062275032,\"score\":100,\"flags\":[]},{\"ts\":1796062304334,\"score\":100,\"flags\":[]},{\"ts\":1796062322067,\"score\":100,\"flags\":[]},{\"ts\":1796062350599,\"score\":100,\"flags\":[]},{\"ts\":1796062418679,\"score\":100,\"flags\":[]},{\"ts\":1796062447057,\"score\":100,\"flags\":[]},{\"ts\":1796062475164,\"score\":100,\"flags\":[]}],\"canon\":[\"Batman has a complex relationship with Gotham\",\"Batman is protective of innocent people\"]},\"chron\":{\"v\":1,\"seq\":12,\"turn\":42,\"covered\":42,\"items\":[{\"id\":\"c1\",\"t\":\"{{user}}: My name is {{user}}.\",\"k\":\"identity\",\"w\":3,\"turn\":0,\"keys\":[\"nam\"],\"pin\":true,\"n\":10,\"last\":42},{\"id\":\"c2\",\"t\":\"{{user}}: I'm 24, and I'm a forensic photographer from Bangladesh.\",\"k\":\"identity\",\"w\":5,\"turn\":0,\"keys\":[\"24\",\"bangladesh\",\"forensic\",\"photographer\"],\"pin\":true,\"n\":10,\"last\":42},{\"id\":\"c3\",\"t\":\"{{user}}: I came to Night City to investigate my brother's disappearance.\",\"k\":\"relation\",\"w\":4,\"turn\":2,\"keys\":[\"brother\",\"cam\",\"city\",\"disappearanc\",\"investigat\",\"night\"],\"pin\":false,\"n\":9,\"last\":42},{\"id\":\"c4\",\"t\":\"{{char}}: Tell me about your brother.\",\"k\":\"relation\",\"w\":3,\"turn\":3,\"keys\":[\"brother\"],\"pin\":false,\"n\":7,\"last\":42},{\"id\":\"c5\",\"t\":\"{{char}}: Three weeks is a long time to be in Gotham.\",\"k\":\"detail\",\"w\":3,\"turn\":9,\"keys\":[\"gotham\",\"long\",\"thre\",\"tim\",\"week\"],\"pin\":false,\"n\":5,\"last\":42},{\"id\":\"c6\",\"t\":\"{{char}}: And you came here to investigate your brother's disappearance.\",\"k\":\"relation\",\"w\":3,\"turn\":11,\"keys\":[\"brother\",\"cam\",\"disappearanc\",\"investigat\"],\"pin\":false,\"n\":5,\"last\":42},{\"id\":\"c7\",\"t\":\"{{user}}: Why did I come to Night City?\",\"k\":\"detail\",\"w\":2,\"turn\":14,\"keys\":[\"city\",\"com\",\"did\",\"night\",\"why\"],\"pin\":false,\"n\":1,\"last\":38},{\"id\":\"c8\",\"t\":\"{{char}}: Your brother disappeared here in Gotham?\\\" \\\"That could explain why you would stay so long in this city.\",\"k\":\"relation\",\"w\":2,\"turn\":15,\"keys\":[\"brother\",\"city\",\"disappear\",\"explain\",\"gotham\",\"long\",\"stay\",\"why\"],\"pin\":false,\"n\":1,\"last\":42},{\"id\":\"c9\",\"t\":\"{{char}}: I must admit,\\\" he continues, \\\"you are quite the enigma.\",\"k\":\"secret\",\"w\":3,\"turn\":21,\"keys\":[\"admit\",\"continu\",\"enigma\",\"must\",\"quit\"],\"pin\":true,\"n\":4,\"last\":42},{\"id\":\"c10\",\"t\":\"{{char}}: A forensic photographer from Bangladesh, investigating your brother's disappearance in Gotham...\\\" He pauses, letting the words hang in the air.\",\"k\":\"relation\",\"w\":4,\"turn\":21,\"keys\":[\"air\",\"bangladesh\",\"brother\",\"disappearanc\",\"forensic\",\"gotham\",\"hang\",\"investigat\",\"let\"],\"pin\":false,\"n\":4,\"last\":42},{\"id\":\"c11\",\"t\":\"{{user}}: I open the door and step outside.\",\"k\":\"object\",\"w\":3,\"turn\":22,\"keys\":[\"door\",\"open\",\"outsid\",\"step\"],\"pin\":false,\"n\":3,\"last\":42},{\"id\":\"c12\",\"t\":\"{{char}}: It seems you have found quite the isolated location.\",\"k\":\"object\",\"w\":2,\"turn\":31,\"keys\":[\"find\",\"isolat\",\"location\",\"quit\",\"seem\"],\"pin\":false,\"n\":0,\"last\":0}]},\"keep\":{\"v\":1,\"seq\":10,\"chapters\":[{\"id\":\"k7\",\"a\":17,\"b\":31,\"t\":\"The story so far takes place at gotham City. Batman and Crescent are talking in an alleyway at night. Crescent has just arrived in Gotham to investigate their brother's disappearance six months ago. Batman is offering his help and warning Crescent about the dangers of the city. As for the relationship, batman is initially suspicious of Crescent's motives but is willing to help them find their brother. Crescent is seeking Batman's assistance and knowledge of the city. The mood between them has been cautious and inquisitive, with a hint of amusement from Batman. Moments that still matter: Batman asks Crescent about their brother's disappearance and offers to help find him; Crescent reveals they plan to stay in Gotham for three weeks; Batman warns Crescent about the dangers of the city and advises them to be careful.\"}],\"long\":\"\",\"events\":[{\"id\":\"k4\",\"t\":\"{{user}}: My name is {{user}}.\",\"k\":\"identity\",\"w\":2,\"turn\":0},{\"id\":\"k5\",\"t\":\"{{user}}: I'm 24, and I'm a forensic photographer from Bangladesh.\",\"k\":\"identity\",\"w\":4,\"turn\":0},{\"id\":\"k6\",\"t\":\"{{user}}: I came to Night City to investigate my brother's disappearance.\",\"k\":\"relation\",\"w\":3,\"turn\":2},{\"id\":\"k8\",\"t\":\"{{char}}: I must admit,\\\" he continues, \\\"you are quite the enigma.\",\"k\":\"secret\",\"w\":2,\"turn\":21},{\"id\":\"k9\",\"t\":\"{{char}}: A forensic photographer from Bangladesh, investigating your brother's disappearance in Gotham...\\\" He pauses, letting the words hang in the air.\",\"k\":\"relation\",\"w\":3,\"turn\":21},{\"id\":\"k10\",\"t\":\"{{char}}'s feelings toward {{user}} changed: from being neutral, still getting to know them to being friendly and comfortable with them\",\"k\":\"bond\",\"w\":4,\"turn\":31}],\"bonds\":{},\"main\":{\"stage\":\"friendly and comfortable with them\",\"log\":[{\"turn\":31,\"a\":\"neutral, still getting to know them\",\"b\":\"friendly and comfortable with them\"}]},\"covered\":31}}",
+   "thought": "I must be vigilant. Crescent's keen eye is a valuable asset.",
+   "bd": {
+    "c": "06a661c7",
+    "dv": 0.12,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 0,
+    "f": 1
+   }
+  },
+  {
+   "role": "user",
+   "content": "Is the motorcycle still outside?",
+   "ts": 1796062497188
+  },
+  {
+   "role": "assistant",
+   "content": "*Batman glances towards the entrance, water dripping from his cape.* \"The motorcycle is gone.\" *He turns back to Crescent, a hint of concern in his voice.* \"It seems our intruder may have company. Stay on your guard.\" *His eyes scan the shadows once more, searching for any sign of movement.*",
+   "think": "",
+   "ts": 1796062503332,
+   "stat": {
+    "tok": 66,
+    "ms": 5850
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "s1",
+    "s39",
+    "e30",
+    "e21",
+    "e29",
+    "e41",
+    "c2",
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c9",
+    "c10",
+    "c11"
+   ],
+   "dyn": {
+    "tone": "irritated",
+    "quirk": null,
+    "len": "medium"
+   },
+   "seen": 1796062497260
+  }
+ ],
+ "state": {
+  "mood": "curious",
+  "emoji": "🤔",
+  "energy": "high",
+  "affection": 59,
+  "facts": [
+   "{{user}}'s name is Crescent",
+   "{{user}} is a forensic photographer from Bangladesh",
+   "{{user}} is a forensic photographer",
+   "{{user}} is from Bangladesh",
+   "{{user}} said: “I came to Night City to investigate my brother's disappearance.”",
+   "{{user}} said: “There's one entrance, a broken window on the eastern wall, and a red motorcycle outside.”"
+  ],
+  "summary": "SETTING & STATE\nLocation: Gotham City\nCurrent State: Batman and Crescent are standing in an abandoned warehouse, with Crescent pointing a weapon at the ceiling. The rain is pouring outside, and there is a red motorcycle parked nearby.\n\nRELATIONSHIP DYNAMIC\nPrimary Dynamic: Batman is intrigued by Crescent's actions and is trying to understand their motives. Crescent seems to be hiding something and is wary of Batman's intentions.\nTone: Cautious and guarded, with a hint of amusement from Batman.\n\nPIVOTAL MOMENTS\n- Batman asks Crescent about their brother's disappearance and offers to help find him.\n- Crescent reveals they plan to stay in Gotham for three weeks.\n- Batman warns Crescent about the dangers of the city and advises them to be careful.\n- Crescent suddenly draws a weapon and points it towards the ceiling.\n- Batman follows Crescent to an abandoned warehouse in the rain.\n- Crescent describes the layout of the warehouse and the motorcycle outside.",
+  "sumUpto": 31,
+  "log": [
+   {
+    "ts": 1796062180086,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 50,
+    "thought": "Another outsider in my city. I must tread carefully.",
+    "score": 100
+   },
+   {
+    "ts": 1796062199067,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 50,
+    "thought": "Perhaps this Crescent is more than meets the eye.",
+    "score": 100
+   },
+   {
+    "ts": 1796062224229,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 50,
+    "thought": "This Crescent is full of surprises.",
+    "score": 100
+   },
+   {
+    "ts": 1796062243701,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 50,
+    "thought": "I must uncover the reason behind Crescent's extended stay in Gotham.",
+    "score": 100
+   },
+   {
+    "ts": 1796062275032,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 52,
+    "thought": "I must uncover the truth behind Crescent's brother's disappearance.",
+    "score": 100
+   },
+   {
+    "ts": 1796062304334,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 53,
+    "thought": "There's more to this Crescent than meets the eye.",
+    "score": 100
+   },
+   {
+    "ts": 1796062322068,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 54,
+    "thought": "Perhaps there is more to this Crescent than meets the eye.",
+    "score": 100
+   },
+   {
+    "ts": 1796062350600,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 55,
+    "thought": "This one is unpredictable. I must tread carefully.",
+    "score": 100
+   },
+   {
+    "ts": 1796062418681,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 58,
+    "thought": "This one is brave, or perhaps foolish, to confront me like this.",
+    "score": 100
+   },
+   {
+    "ts": 1796062447058,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 59,
+    "thought": "I must remain vigilant, but this Crescent intrigues me.",
+    "score": 100
+   },
+   {
+    "ts": 1796062475173,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 59,
+    "thought": "I must protect Crescent, no matter the cost.",
+    "score": 100
+   },
+   {
+    "ts": 1796062507459,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 59,
+    "thought": "I must be vigilant. Crescent's keen eye is a valuable asset.",
+    "score": 100
+   }
+  ],
+  "mem": {
+   "v": 2,
+   "seq": 46,
+   "turn": 46,
+   "rev": 74,
+   "scene": "Investigating an intruder in an abandoned building",
+   "recent": [
+    {
+     "text": "{{user}} introduces himself to {{char}}",
+     "imp": 0.2,
+     "turn": 2,
+     "ts": 1796062180088
+    },
+    {
+     "text": "{{char}} questions {{user}}'s reason for staying in Gotham for three weeks",
+     "imp": 0.26,
+     "turn": 14,
+     "ts": 1796062243702
+    },
+    {
+     "text": "{{user}} draws a weapon on {{char}} in a tense standoff.",
+     "imp": 0.67,
+     "turn": 30,
+     "ts": 1796062350602
+    },
+    {
+     "text": "{{user}} picked up a metal pipe, possibly preparing for a confrontation",
+     "imp": 0.47,
+     "turn": 38,
+     "ts": 1796062447060
+    },
+    {
+     "text": "Noticed a possible entry point for the intruder",
+     "imp": 0.13,
+     "turn": 46,
+     "ts": 1796062507461
+    }
+   ],
+   "items": [
+    {
+     "id": "s1",
+     "t": "semantic",
+     "text": "{{user}}'s name is Crescent",
+     "imp": 0.94,
+     "ts": 1796062162100,
+     "turn": 1,
+     "n": 29,
+     "last": 46,
+     "pin": true,
+     "src": "rule",
+     "ver": 2,
+     "subj": "user",
+     "kind": "fact",
+     "who": "{{user}}",
+     "rsrc": "user",
+     "evid": "My name is Crescent.",
+     "msg": 0,
+     "slot": "{{user}}:name",
+     "people": [],
+     "seen": 2,
+     "upd": 1796062180088
+    },
+    {
+     "id": "s2",
+     "t": "semantic",
+     "text": "{{user}} is a forensic photographer from Bangladesh",
+     "imp": 0.59,
+     "ts": 1796062162100,
+     "turn": 1,
+     "n": 5,
+     "last": 23,
+     "pin": false,
+     "src": "rule",
+     "ver": 2,
+     "subj": "user",
+     "kind": "fact",
+     "who": "{{user}}",
+     "rsrc": "user",
+     "evid": "I'm 24, and I'm a forensic photographer from Bangladesh.",
+     "msg": 0,
+     "people": [],
+     "seen": 2,
+     "upd": 1796062180088
+    },
+    {
+     "id": "s3",
+     "t": "semantic",
+     "text": "{{user}} is a forensic photographer",
+     "imp": 0.6,
+     "ts": 1796062174516,
+     "turn": 2,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "auto",
+     "ver": 1,
+     "subj": "user",
+     "people": []
+    },
+    {
+     "id": "s4",
+     "t": "semantic",
+     "text": "{{user}} is from Bangladesh",
+     "imp": 0.6,
+     "ts": 1796062174516,
+     "turn": 2,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "auto",
+     "ver": 1,
+     "subj": "user",
+     "people": []
+    },
+    {
+     "id": "e5",
+     "t": "episodic",
+     "text": "Batman's head tilts slightly to the side as he processes Crescent's introduction.",
+     "imp": 0.47,
+     "ts": 1796062174516,
+     "turn": 2,
+     "n": 1,
+     "last": 43,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "about": [
+      "Crescent's"
+     ],
+     "rsrc": "scene",
+     "evid": "Batman's head tilts slightly to the side as he processes Crescent's introduction.",
+     "msg": 1,
+     "ctx": "My name is Crescent. I'm 24, and I'm a forensic photographer from Bangladesh.",
+     "people": []
+    },
+    {
+     "id": "s6",
+     "t": "semantic",
+     "text": "{{user}} said: “I came to Night City to investigate my brother's disappearance.”",
+     "imp": 0.54,
+     "ts": 1796062180596,
+     "turn": 3,
+     "n": 12,
+     "last": 46,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "subj": "user",
+     "kind": "fact",
+     "who": "{{user}}",
+     "about": [
+      "Night City"
+     ],
+     "rsrc": "user",
+     "evid": "I came to Night City to investigate my brother's disappearance.",
+     "msg": 2,
+     "people": []
+    },
+    {
+     "id": "e7",
+     "t": "episodic",
+     "text": "His voice is a low growl, intense and focused.",
+     "imp": 0.45,
+     "ts": 1796062187639,
+     "turn": 4,
+     "n": 6,
+     "last": 43,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "His voice is a low growl, intense and focused.",
+     "msg": 3,
+     "ctx": "I came to Night City to investigate my brother's disappearance. He vanished six months ago.",
+     "people": []
+    },
+    {
+     "id": "s8",
+     "t": "semantic",
+     "text": "{{char}} said: “Disappearances are my business.”",
+     "imp": 0.44,
+     "ts": 1796062187639,
+     "turn": 4,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "subj": "self",
+     "kind": "fact",
+     "who": "{{char}}",
+     "rsrc": "char",
+     "evid": "Disappearances are my business.",
+     "msg": 3,
+     "people": []
+    },
+    {
+     "id": "e9",
+     "t": "episodic",
+     "text": "{{char}} said about Gotham: “Gotham is a city of contrasts.”",
+     "imp": 0.55,
+     "ts": 1796062203907,
+     "turn": 8,
+     "n": 1,
+     "last": 15,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "claim",
+     "who": "{{char}}",
+     "about": [
+      "Gotham",
+      "Night City"
+     ],
+     "status": "uncertain",
+     "rsrc": "report",
+     "evid": "Gotham is a city of contrasts.",
+     "msg": 7,
+     "ctx": "What's your favourite place in this city?",
+     "people": []
+    },
+    {
+     "id": "s10",
+     "t": "semantic",
+     "text": "{{char}} said: “Beauty and despair intertwined.”",
+     "imp": 0.42,
+     "ts": 1796062203907,
+     "turn": 8,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "subj": "self",
+     "kind": "fact",
+     "who": "{{char}}",
+     "rsrc": "char",
+     "evid": "Beauty and despair intertwined.",
+     "msg": 7,
+     "people": []
+    },
+    {
+     "id": "e11",
+     "t": "episodic",
+     "text": "A sudden gust of wind whips through the alley, sending debris scattering across the wet cobblestones.",
+     "imp": 0.65,
+     "ts": 1796062213635,
+     "turn": 10,
+     "n": 3,
+     "last": 39,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "A sudden gust of wind whips through the alley, sending debris scattering across the wet cobblestones.",
+     "msg": 9,
+     "ctx": "I think I'll stay here for three weeks.",
+     "people": []
+    },
+    {
+     "id": "e12",
+     "t": "episodic",
+     "text": "{{char}} said about Gotham: “Three weeks is a long time to be in Gotham.”",
+     "imp": 0.55,
+     "ts": 1796062213635,
+     "turn": 10,
+     "n": 5,
+     "last": 39,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "claim",
+     "who": "{{char}}",
+     "about": [
+      "Gotham"
+     ],
+     "status": "uncertain",
+     "rsrc": "report",
+     "evid": "Three weeks is a long time to be in Gotham.",
+     "msg": 9,
+     "ctx": "I think I'll stay here for three weeks.",
+     "people": []
+    },
+    {
+     "id": "e13",
+     "t": "episodic",
+     "text": "{{char}} turns his gaze back to Crescent, a hint of amusement in his voice.",
+     "imp": 0.45,
+     "ts": 1796062213635,
+     "turn": 10,
+     "n": 4,
+     "last": 39,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "He turns his gaze back to Crescent, a hint of amusement in his voice.",
+     "msg": 9,
+     "ctx": "I think I'll stay here for three weeks.",
+     "people": []
+    },
+    {
+     "id": "s14",
+     "t": "semantic",
+     "text": "{{char}} said: “Gotham does not take kindly to trespassers.”",
+     "imp": 0.42,
+     "ts": 1796062213635,
+     "turn": 10,
+     "n": 1,
+     "last": 27,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "subj": "self",
+     "kind": "fact",
+     "who": "{{char}}",
+     "about": [
+      "Gotham"
+     ],
+     "rsrc": "char",
+     "evid": "Gotham does not take kindly to trespassers.",
+     "msg": 9,
+     "people": []
+    },
+    {
+     "id": "e15",
+     "t": "episodic",
+     "text": "{{char}} said about Bangladesh: “You are a forensic photographer from Bangladesh.”",
+     "imp": 0.55,
+     "ts": 1796062220167,
+     "turn": 12,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 2,
+     "kind": "claim",
+     "who": "{{char}}",
+     "about": [
+      "Bangladesh"
+     ],
+     "status": "confirmed",
+     "rsrc": "report",
+     "evid": "You are a forensic photographer from Bangladesh.",
+     "msg": 11,
+     "ctx": "Remind me, what was my profession?",
+     "people": [],
+     "confirmed_by": "s26",
+     "upd": 1796062293113
+    },
+    {
+     "id": "e16",
+     "t": "episodic",
+     "text": "Batman turns to face Crescent, his eyes narrowing.",
+     "imp": 0.45,
+     "ts": 1796062220167,
+     "turn": 12,
+     "n": 4,
+     "last": 25,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "Batman turns to face Crescent, his eyes narrowing.",
+     "msg": 11,
+     "ctx": "Remind me, what was my profession?",
+     "people": []
+    },
+    {
+     "id": "e17",
+     "t": "episodic",
+     "text": "{{char}} steps closer, his voice low and serious.",
+     "imp": 0.45,
+     "ts": 1796062233734,
+     "turn": 14,
+     "n": 2,
+     "last": 21,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "He steps closer, his voice low and serious.",
+     "msg": 13,
+     "ctx": "How long am I staying?",
+     "people": []
+    },
+    {
+     "id": "s18",
+     "t": "semantic",
+     "text": "{{char}} said: “You must have a compelling reason to stay so long in Gotham.”",
+     "imp": 0.42,
+     "ts": 1796062233734,
+     "turn": 14,
+     "n": 6,
+     "last": 39,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "subj": "self",
+     "kind": "fact",
+     "who": "{{char}}",
+     "about": [
+      "Gotham"
+     ],
+     "rsrc": "char",
+     "evid": "You must have a compelling reason to stay so long in Gotham.",
+     "msg": 13,
+     "people": []
+    },
+    {
+     "id": "s19",
+     "t": "semantic",
+     "text": "{{char}} said: “Be prepared, for this city will test your resolve and push you to your limits.”",
+     "imp": 0.42,
+     "ts": 1796062233734,
+     "turn": 14,
+     "n": 2,
+     "last": 19,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "subj": "self",
+     "kind": "fact",
+     "who": "{{char}}",
+     "about": [
+      "Night City"
+     ],
+     "rsrc": "char",
+     "evid": "Be prepared, for this city will test your resolve and push you to your limits.",
+     "msg": 13,
+     "people": []
+    },
+    {
+     "id": "e20",
+     "t": "episodic",
+     "text": "{{char}} imagined or joked (not real): “Your brother disappeared here in Gotham?\" \"That could explain why you would stay so long in this city.”",
+     "imp": 0.2,
+     "ts": 1796062239658,
+     "turn": 16,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "hypothetical",
+     "who": "{{char}}",
+     "about": [
+      "Gotham",
+      "Night City"
+     ],
+     "status": "hypothetical",
+     "rsrc": "char",
+     "evid": "Your brother disappeared here in Gotham?\" \"That could explain why you would stay so long in this city.",
+     "msg": 15,
+     "people": []
+    },
+    {
+     "id": "e21",
+     "t": "episodic",
+     "text": "{{user}} walks toward the window and looks outside.",
+     "imp": 0.5,
+     "ts": 1796062249996,
+     "turn": 17,
+     "n": 10,
+     "last": 46,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{user}}",
+     "rsrc": "user",
+     "evid": "I walk toward the window and look outside.",
+     "msg": 16,
+     "ctx": "Your brother disappeared here in Gotham?\" \"That could explain why you would stay so long in this…",
+     "people": []
+    },
+    {
+     "id": "e22",
+     "t": "episodic",
+     "text": "A sudden gust of wind rattles the panes, and Batman turns back towards Crescent, his expression hardening again.",
+     "imp": 0.65,
+     "ts": 1796062257407,
+     "turn": 18,
+     "n": 7,
+     "last": 46,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "A sudden gust of wind rattles the panes, and Batman turns back towards Crescent, his expression hardening again.",
+     "msg": 17,
+     "ctx": "I walk toward the window and look outside.",
+     "people": []
+    },
+    {
+     "id": "e23",
+     "t": "episodic",
+     "text": "Batman watches Crescent walk to the window, a flicker of intrigue crossing his features.",
+     "imp": 0.5,
+     "ts": 1796062257407,
+     "turn": 18,
+     "n": 5,
+     "last": 43,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "Batman watches Crescent walk to the window, a flicker of intrigue crossing his features.",
+     "msg": 17,
+     "ctx": "I walk toward the window and look outside.",
+     "people": []
+    },
+    {
+     "id": "e24",
+     "t": "episodic",
+     "text": "{{char}} smirks slightly, an attempt at levity that doesn't quite reach his eyes.",
+     "imp": 0.45,
+     "ts": 1796062257407,
+     "turn": 18,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "He smirks slightly, an attempt at levity that doesn't quite reach his eyes.",
+     "msg": 17,
+     "ctx": "I walk toward the window and look outside.",
+     "people": []
+    },
+    {
+     "id": "e25",
+     "t": "episodic",
+     "text": "{{char}} takes a step closer to Crescent, his gaze unwavering.",
+     "imp": 0.55,
+     "ts": 1796062283755,
+     "turn": 22,
+     "n": 3,
+     "last": 41,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "He takes a step closer to Crescent, his gaze unwavering.",
+     "msg": 21,
+     "ctx": "Don't follow me. Stay here.",
+     "people": []
+    },
+    {
+     "id": "s26",
+     "t": "semantic",
+     "text": "{{char}} said: “A forensic photographer from Bangladesh, investigating your brother's disappearance in Gotham...”",
+     "imp": 0.5,
+     "ts": 1796062283755,
+     "turn": 22,
+     "n": 1,
+     "last": 25,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "subj": "self",
+     "kind": "fact",
+     "who": "{{char}}",
+     "about": [
+      "Bangladesh",
+      "Gotham"
+     ],
+     "rsrc": "char",
+     "evid": "A forensic photographer from Bangladesh, investigating your brother's disappearance in Gotham...",
+     "msg": 21,
+     "people": []
+    },
+    {
+     "id": "s27",
+     "t": "semantic",
+     "text": "{{char}} said: “Staying for three weeks.”",
+     "imp": 0.48,
+     "ts": 1796062283755,
+     "turn": 22,
+     "n": 1,
+     "last": 39,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "subj": "self",
+     "kind": "fact",
+     "who": "{{char}}",
+     "rsrc": "char",
+     "evid": "Staying for three weeks.",
+     "msg": 21,
+     "people": []
+    },
+    {
+     "id": "e28",
+     "t": "episodic",
+     "text": "Batman's brow furrows, a flicker of intrigue crossing his features.",
+     "imp": 0.45,
+     "ts": 1796062283755,
+     "turn": 22,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "Batman's brow furrows, a flicker of intrigue crossing his features.",
+     "msg": 21,
+     "ctx": "Don't follow me. Stay here.",
+     "people": []
+    },
+    {
+     "id": "e29",
+     "t": "episodic",
+     "text": "{{user}} opens the door and steps outside.",
+     "imp": 0.5,
+     "ts": 1796062285052,
+     "turn": 23,
+     "n": 4,
+     "last": 47,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{user}}",
+     "rsrc": "user",
+     "evid": "I open the door and step outside.",
+     "msg": 22,
+     "ctx": "Batman's brow furrows, a flicker of intrigue crossing his features. \"Do not follow you?\" \"Why not?…",
+     "people": []
+    },
+    {
+     "id": "e30",
+     "t": "episodic",
+     "text": "Batman's eyes narrow as he watches Crescent step outside into the rain.",
+     "imp": 0.55,
+     "ts": 1796062298844,
+     "turn": 24,
+     "n": 4,
+     "last": 47,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "Batman's eyes narrow as he watches Crescent step outside into the rain.",
+     "msg": 23,
+     "ctx": "I open the door and step outside.",
+     "people": []
+    },
+    {
+     "id": "e31",
+     "t": "episodic",
+     "text": "{{char}} takes a step closer to Crescent, looming over them with an intensity that could be intimidating if not for the slight curve of his lips.",
+     "imp": 0.55,
+     "ts": 1796062311981,
+     "turn": 26,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "He takes a step closer to Crescent, looming over them with an intensity that could be intimidating if not for the slight curve of his lips.",
+     "msg": 25,
+     "ctx": "What are you doing?",
+     "people": []
+    },
+    {
+     "id": "e32",
+     "t": "episodic",
+     "text": "{{char}} imagined or joked (not real): “But I suppose I could ask the same of you.”",
+     "imp": 0.2,
+     "ts": 1796062311981,
+     "turn": 26,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "hypothetical",
+     "who": "{{char}}",
+     "status": "hypothetical",
+     "rsrc": "char",
+     "evid": "But I suppose I could ask the same of you.",
+     "msg": 25,
+     "people": []
+    },
+    {
+     "id": "e33",
+     "t": "episodic",
+     "text": "{{user}} suddenlies draw {{user}}'s weapon and points it toward the ceiling.",
+     "imp": 0.45,
+     "ts": 1796062318132,
+     "turn": 27,
+     "n": 6,
+     "last": 46,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{user}}",
+     "rsrc": "user",
+     "evid": "I suddenly draw my weapon and point it toward the ceiling.",
+     "msg": 26,
+     "ctx": "Batman tilts his head, intrigued. \"Following you? That seems rather obvious. And necessary, given…",
+     "people": []
+    },
+    {
+     "id": "e34",
+     "t": "episodic",
+     "text": "Drawing {{user}}'s weapon, {{char}} sees.\" He takes a step closer to Crescent, the rain dripping from his cowl.",
+     "imp": 0.55,
+     "ts": 1796062333814,
+     "turn": 28,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "Drawing your weapon, I see.\" He takes a step closer to Crescent, the rain dripping from his cowl.",
+     "msg": 27,
+     "ctx": "I suddenly draw my weapon and point it toward the ceiling.",
+     "people": []
+    },
+    {
+     "id": "e35",
+     "t": "episodic",
+     "text": "Batman raises an eyebrow, a hint of amusement flickering across his face despite the circumstances.",
+     "imp": 0.49,
+     "ts": 1796062333814,
+     "turn": 28,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 2,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "Batman raises an eyebrow, a hint of amusement flickering across his face despite the circumstances.",
+     "msg": 27,
+     "ctx": "I suddenly draw my weapon and point it toward the ceiling.",
+     "people": [],
+     "seen": 2,
+     "upd": 1796062393293
+    },
+    {
+     "id": "e36",
+     "t": "episodic",
+     "text": "{{user}} drew a weapon on {{char}} in an alleyway",
+     "imp": 0.735,
+     "ts": 1796062345340,
+     "turn": 30,
+     "n": 3,
+     "last": 38,
+     "pin": false,
+     "src": "auto",
+     "ver": 1,
+     "people": []
+    },
+    {
+     "id": "e37",
+     "t": "emotional",
+     "text": "{{char}} felt a mix of amusement and curiosity at {{user}}'s bold action",
+     "imp": 0.735,
+     "ts": 1796062345340,
+     "turn": 30,
+     "n": 4,
+     "last": 43,
+     "pin": false,
+     "src": "auto",
+     "ver": 1,
+     "emo": "intrigued",
+     "val": 0,
+     "link": "e36",
+     "people": []
+    },
+    {
+     "id": "e38",
+     "t": "episodic",
+     "text": "Drawing {{user}}'s weapon,\" he muses, taking a step closer to Crescent,",
+     "imp": 0.55,
+     "ts": 1796062345340,
+     "turn": 30,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "Drawing your weapon,\" he muses, taking a step closer to Crescent,",
+     "msg": 29,
+     "ctx": "Don't move.",
+     "people": []
+    },
+    {
+     "id": "s39",
+     "t": "semantic",
+     "text": "{{user}} said: “There's one entrance, a broken window on the eastern wall, and a red motorcycle outside.”",
+     "imp": 0.54,
+     "ts": 1796062393132,
+     "turn": 31,
+     "n": 5,
+     "last": 46,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "subj": "user",
+     "kind": "fact",
+     "who": "{{user}}",
+     "rsrc": "user",
+     "evid": "There's one entrance, a broken window on the eastern wall, and a red motorcycle outside.",
+     "msg": 30,
+     "people": []
+    },
+    {
+     "id": "s40",
+     "t": "semantic",
+     "text": "{{char}} said: “It seems you have found quite the isolated location.”",
+     "imp": 0.46,
+     "ts": 1796062402321,
+     "turn": 32,
+     "n": 1,
+     "last": 33,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "subj": "self",
+     "kind": "fact",
+     "who": "{{char}}",
+     "status": "uncertain",
+     "rsrc": "char",
+     "evid": "It seems you have found quite the isolated location.",
+     "msg": 31,
+     "people": []
+    },
+    {
+     "id": "e41",
+     "t": "episodic",
+     "text": "{{user}} locks the main entrance.",
+     "imp": 0.55,
+     "ts": 1796062403900,
+     "turn": 33,
+     "n": 2,
+     "last": 47,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{user}}",
+     "rsrc": "user",
+     "evid": "I lock the main entrance.",
+     "msg": 32,
+     "ctx": "An abandoned warehouse,\" he muses, \"with only one entrance and a motorcycle. It seems you have…",
+     "people": []
+    },
+    {
+     "id": "e42",
+     "t": "episodic",
+     "text": "{{char}} takes a step closer to Crescent, closing the distance between them.",
+     "imp": 0.55,
+     "ts": 1796062413632,
+     "turn": 34,
+     "n": 1,
+     "last": 41,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "He takes a step closer to Crescent, closing the distance between them.",
+     "msg": 33,
+     "ctx": "I lock the main entrance.",
+     "people": []
+    },
+    {
+     "id": "e43",
+     "t": "episodic",
+     "text": "Batman cocks his head slightly, straining to listen.",
+     "imp": 0.45,
+     "ts": 1796062425132,
+     "turn": 36,
+     "n": 3,
+     "last": 43,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "Batman cocks his head slightly, straining to listen.",
+     "msg": 35,
+     "ctx": "Did you hear that noise upstairs?",
+     "people": []
+    },
+    {
+     "id": "e44",
+     "t": "episodic",
+     "text": "Batman's eyes flicker towards the pipe in Crescent's hand, assessing its length and weight.",
+     "imp": 0.47,
+     "ts": 1796062442019,
+     "turn": 38,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "about": [
+      "Crescent's"
+     ],
+     "rsrc": "scene",
+     "evid": "Batman's eyes flicker towards the pipe in Crescent's hand, assessing its length and weight.",
+     "msg": 37,
+     "ctx": "I pick up a metal pipe from the floor.",
+     "people": []
+    },
+    {
+     "id": "e45",
+     "t": "episodic",
+     "text": "Batman's eyes narrow as he scans the ceiling, his gaze flickering over each shadow.",
+     "imp": 0.45,
+     "ts": 1796062482050,
+     "turn": 44,
+     "n": 0,
+     "last": 0,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "Batman's eyes narrow as he scans the ceiling, his gaze flickering over each shadow.",
+     "msg": 43,
+     "ctx": "What do you see?",
+     "people": []
+    },
+    {
+     "id": "e46",
+     "t": "episodic",
+     "text": "{{user}} points toward the broken eastern window.",
+     "imp": 0.49,
+     "ts": 1796062488972,
+     "turn": 45,
+     "n": 2,
+     "last": 46,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{user}}",
+     "rsrc": "user",
+     "evid": "I point toward the broken eastern window.",
+     "msg": 44,
+     "ctx": "Batman's eyes narrow as he scans the ceiling, his gaze flickering over each shadow. \"I see…",
+     "people": []
+    }
+   ],
+   "legacy": true,
+   "ents": {
+    "bangladesh": {
+     "name": "Bangladesh",
+     "kind": "place",
+     "aliases": [],
+     "first": 0,
+     "last": 21,
+     "n": 3
+    },
+    "crescent's": {
+     "name": "Crescent's",
+     "kind": "place",
+     "aliases": [],
+     "first": 1,
+     "last": 37,
+     "n": 2
+    },
+    "gotham": {
+     "name": "Gotham",
+     "kind": "place",
+     "aliases": [],
+     "first": 1,
+     "last": 21,
+     "n": 8
+    },
+    "night city": {
+     "name": "Night City",
+     "kind": "place",
+     "aliases": [
+      "city"
+     ],
+     "first": 2,
+     "last": 17,
+     "n": 7
+    }
+   },
+   "rels": [],
+   "archive": [],
+   "tomb": [],
+   "ing": {
+    "n": 47,
+    "fps": [],
+    "cp": {
+     "24": "739b062778",
+     "46": "530ed62ea9"
+    }
+   }
+  },
+  "cast": {
+   "un": "Crescent",
+   "ug": "m",
+   "wrong": []
+  },
+  "pers": {
+   "frac": 0.45,
+   "grudge": 0,
+   "va": [
+    0.247,
+    0.397
+   ],
+   "mood": "curious",
+   "ts": 1796062507459,
+   "n": 12,
+   "drift": [
+    {
+     "ts": 1796062180085,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1796062199067,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1796062224229,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1796062243699,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1796062275032,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1796062304334,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1796062322067,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1796062350599,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1796062418679,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1796062447057,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1796062475164,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1796062507459,
+     "score": 100,
+     "flags": []
+    }
+   ],
+   "canon": [
+    "Batman has a complex relationship with Gotham",
+    "Batman is protective of innocent people"
+   ]
+  },
+  "chron": {
+   "v": 1,
+   "seq": 12,
+   "turn": 46,
+   "covered": 46,
+   "items": [
+    {
+     "id": "c1",
+     "t": "{{user}}: My name is {{user}}.",
+     "k": "identity",
+     "w": 3,
+     "turn": 0,
+     "keys": [
+      "nam"
+     ],
+     "pin": true,
+     "n": 11,
+     "last": 46
+    },
+    {
+     "id": "c2",
+     "t": "{{user}}: I'm 24, and I'm a forensic photographer from Bangladesh.",
+     "k": "identity",
+     "w": 5,
+     "turn": 0,
+     "keys": [
+      "24",
+      "bangladesh",
+      "forensic",
+      "photographer"
+     ],
+     "pin": true,
+     "n": 11,
+     "last": 46
+    },
+    {
+     "id": "c3",
+     "t": "{{user}}: I came to Night City to investigate my brother's disappearance.",
+     "k": "relation",
+     "w": 4,
+     "turn": 2,
+     "keys": [
+      "brother",
+      "cam",
+      "city",
+      "disappearanc",
+      "investigat",
+      "night"
+     ],
+     "pin": false,
+     "n": 10,
+     "last": 46
+    },
+    {
+     "id": "c4",
+     "t": "{{char}}: Tell me about your brother.",
+     "k": "relation",
+     "w": 3,
+     "turn": 3,
+     "keys": [
+      "brother"
+     ],
+     "pin": false,
+     "n": 8,
+     "last": 46
+    },
+    {
+     "id": "c5",
+     "t": "{{char}}: Three weeks is a long time to be in Gotham.",
+     "k": "detail",
+     "w": 3,
+     "turn": 9,
+     "keys": [
+      "gotham",
+      "long",
+      "thre",
+      "tim",
+      "week"
+     ],
+     "pin": false,
+     "n": 6,
+     "last": 46
+    },
+    {
+     "id": "c6",
+     "t": "{{char}}: And you came here to investigate your brother's disappearance.",
+     "k": "relation",
+     "w": 3,
+     "turn": 11,
+     "keys": [
+      "brother",
+      "cam",
+      "disappearanc",
+      "investigat"
+     ],
+     "pin": false,
+     "n": 6,
+     "last": 46
+    },
+    {
+     "id": "c7",
+     "t": "{{user}}: Why did I come to Night City?",
+     "k": "detail",
+     "w": 2,
+     "turn": 14,
+     "keys": [
+      "city",
+      "com",
+      "did",
+      "night",
+      "why"
+     ],
+     "pin": false,
+     "n": 1,
+     "last": 38
+    },
+    {
+     "id": "c8",
+     "t": "{{char}}: Your brother disappeared here in Gotham?\" \"That could explain why you would stay so long in this city.",
+     "k": "relation",
+     "w": 2,
+     "turn": 15,
+     "keys": [
+      "brother",
+      "city",
+      "disappear",
+      "explain",
+      "gotham",
+      "long",
+      "stay",
+      "why"
+     ],
+     "pin": false,
+     "n": 1,
+     "last": 42
+    },
+    {
+     "id": "c9",
+     "t": "{{char}}: I must admit,\" he continues, \"you are quite the enigma.",
+     "k": "secret",
+     "w": 3,
+     "turn": 21,
+     "keys": [
+      "admit",
+      "continu",
+      "enigma",
+      "must",
+      "quit"
+     ],
+     "pin": true,
+     "n": 5,
+     "last": 46
+    },
+    {
+     "id": "c10",
+     "t": "{{char}}: A forensic photographer from Bangladesh, investigating your brother's disappearance in Gotham...\" He pauses, letting the words hang in the air.",
+     "k": "relation",
+     "w": 4,
+     "turn": 21,
+     "keys": [
+      "air",
+      "bangladesh",
+      "brother",
+      "disappearanc",
+      "forensic",
+      "gotham",
+      "hang",
+      "investigat",
+      "let"
+     ],
+     "pin": false,
+     "n": 5,
+     "last": 46
+    },
+    {
+     "id": "c11",
+     "t": "{{user}}: I open the door and step outside.",
+     "k": "object",
+     "w": 3,
+     "turn": 22,
+     "keys": [
+      "door",
+      "open",
+      "outsid",
+      "step"
+     ],
+     "pin": false,
+     "n": 4,
+     "last": 46
+    },
+    {
+     "id": "c12",
+     "t": "{{char}}: It seems you have found quite the isolated location.",
+     "k": "object",
+     "w": 2,
+     "turn": 31,
+     "keys": [
+      "find",
+      "isolat",
+      "location",
+      "quit",
+      "seem"
+     ],
+     "pin": false,
+     "n": 0,
+     "last": 0
+    }
+   ]
+  },
+  "keep": {
+   "v": 1,
+   "seq": 10,
+   "chapters": [
+    {
+     "id": "k7",
+     "a": 17,
+     "b": 31,
+     "t": "The story so far takes place at gotham City. Batman and Crescent are talking in an alleyway at night. Crescent has just arrived in Gotham to investigate their brother's disappearance six months ago. Batman is offering his help and warning Crescent about the dangers of the city. As for the relationship, batman is initially suspicious of Crescent's motives but is willing to help them find their brother. Crescent is seeking Batman's assistance and knowledge of the city. The mood between them has been cautious and inquisitive, with a hint of amusement from Batman. Moments that still matter: Batman asks Crescent about their brother's disappearance and offers to help find him; Crescent reveals they plan to stay in Gotham for three weeks; Batman warns Crescent about the dangers of the city and advises them to be careful."
+    }
+   ],
+   "long": "",
+   "events": [
+    {
+     "id": "k4",
+     "t": "{{user}}: My name is {{user}}.",
+     "k": "identity",
+     "w": 2,
+     "turn": 0
+    },
+    {
+     "id": "k5",
+     "t": "{{user}}: I'm 24, and I'm a forensic photographer from Bangladesh.",
+     "k": "identity",
+     "w": 4,
+     "turn": 0
+    },
+    {
+     "id": "k6",
+     "t": "{{user}}: I came to Night City to investigate my brother's disappearance.",
+     "k": "relation",
+     "w": 3,
+     "turn": 2
+    },
+    {
+     "id": "k8",
+     "t": "{{char}}: I must admit,\" he continues, \"you are quite the enigma.",
+     "k": "secret",
+     "w": 2,
+     "turn": 21
+    },
+    {
+     "id": "k9",
+     "t": "{{char}}: A forensic photographer from Bangladesh, investigating your brother's disappearance in Gotham...\" He pauses, letting the words hang in the air.",
+     "k": "relation",
+     "w": 3,
+     "turn": 21
+    },
+    {
+     "id": "k10",
+     "t": "{{char}}'s feelings toward {{user}} changed: from being neutral, still getting to know them to being friendly and comfortable with them",
+     "k": "bond",
+     "w": 4,
+     "turn": 31
+    }
+   ],
+   "bonds": {},
+   "main": {
+    "stage": "friendly and comfortable with them",
+    "log": [
+     {
+      "turn": 31,
+      "a": "neutral, still getting to know them",
+      "b": "friendly and comfortable with them"
+     }
+    ]
+   },
+   "covered": 31
+  }
+ },
+ "cfg": {
+  "mode": "story",
+  "length": "auto",
+  "scene": "",
+  "notes": [],
+  "theme": null,
+  "places": [
+   {
+    "id": "f64f4f02",
+    "since": 0
+   }
+  ],
+  "doing": [
+   {
+    "since": 1,
+    "pid": "f64f4f02",
+    "key": "f64f4f02|0|7|0",
+    "turn": 1,
+    "ids": [
+     "06a661c7"
+    ],
+    "people": {
+     "06a661c7": {
+      "id": "06a661c7",
+      "here": true,
+      "doing": "Patrolling Gotham's rooftops, keeping watch",
+      "state": "free",
+      "free": 0.8,
+      "stance": "Silently observes the stranger, ready to spring into action",
+      "away": "",
+      "wants": "To protect Gotham from its criminal elements"
+     }
+    },
+    "clock": "around 10:00 PM (night)"
+   },
+   {
+    "since": 23,
+    "pid": "f64f4f02",
+    "key": "f64f4f02|0|7|0",
+    "turn": 22,
+    "ids": [
+     "06a661c7"
+    ],
+    "people": {
+     "06a661c7": {
+      "id": "06a661c7",
+      "here": true,
+      "doing": "Scanning Gotham from the Batcave",
+      "state": "busy",
+      "free": 0.3,
+      "stance": "Regarding Crescent warily, ready to act.",
+      "away": "",
+      "wants": "More information about Crescent's intentions."
+     }
+    },
+    "clock": "around 10:05 PM (night)"
+   },
+   {
+    "since": 42,
+    "pid": "f64f4f02",
+    "key": "f64f4f02|0|7|0",
+    "turn": 42,
+    "ids": [
+     "06a661c7"
+    ],
+    "people": {
+     "06a661c7": {
+      "id": "06a661c7",
+      "here": true,
+      "doing": "Listening intently for any more sounds from above",
+      "state": "tense",
+      "free": 0.4,
+      "stance": "Ready to spring into action at a moment's notice",
+      "away": "",
+      "wants": "To ensure the safety of the city's citizens"
+     }
+    },
+    "clock": "around 10:25 PM (night)"
+   }
+  ]
+ },
+ "rp": {
+  "rel": {
+   "06a661c7": {
+    "type": "auto",
+    "v": 11.82,
+    "ms": [],
+    "hist": [
+     {
+      "s": "Acquaintances",
+      "i": 1,
+      "t": 1796062418719,
+      "ty": "auto"
+     }
+    ],
+    "peak": 11.82
+   }
+  },
+  "body": {
+   "user": {
+    "inj": [],
+    "ill": [],
+    "tired": 0,
+    "dead": false,
+    "died": null,
+    "stash": null,
+    "rev": 0,
+    "n": 0,
+    "ko": false
+   },
+   "06a661c7": {
+    "inj": [],
+    "ill": [],
+    "tired": 0,
+    "dead": false,
+    "died": null,
+    "stash": null,
+    "rev": 0,
+    "n": 0,
+    "ko": false
+   }
+  }
+ }
+}

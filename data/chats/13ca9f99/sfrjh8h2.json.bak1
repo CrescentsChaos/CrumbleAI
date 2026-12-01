@@ -1,0 +1,56 @@
+{
+ "id": "sfrjh8h2",
+ "title": "My name is Crescent. I'm 24, and I'm a f",
+ "updated": 1796062136.3439443,
+ "history": [
+  {
+   "role": "user",
+   "content": "My name is Crescent. I'm 24, and I'm a forensic photographer from Bangladesh.",
+   "ts": 1796062136149
+  }
+ ],
+ "state": {
+  "mood": "neutral",
+  "emoji": "😐",
+  "energy": "medium",
+  "affection": 50,
+  "facts": [],
+  "summary": "",
+  "sumUpto": 0,
+  "log": []
+ },
+ "cfg": {
+  "mode": "story",
+  "length": "auto",
+  "scene": "",
+  "notes": [],
+  "theme": null
+ },
+ "rp": {
+  "rel": {},
+  "body": {
+   "user": {
+    "inj": [],
+    "ill": [],
+    "tired": 0,
+    "dead": false,
+    "died": null,
+    "stash": null,
+    "rev": 0,
+    "n": 0,
+    "ko": false
+   },
+   "13ca9f99": {
+    "inj": [],
+    "ill": [],
+    "tired": 0,
+    "dead": false,
+    "died": null,
+    "stash": null,
+    "rev": 0,
+    "n": 0,
+    "ko": false
+   }
+  }
+ }
+}

@@ -94,7 +94,9 @@ def plans(chron, sim):
     return out[:2]
 
 
-def build(c, user, st, hist, sim, amb, rp, p, turn, own, mode="story", grp=None, chron=None, uskills="", ugear="", wx=None, members=None, narrator=False, loc=None, doing=None):
+def build(c, user, st, hist, sim, amb, rp, p, turn, own, mode="story", grp=None, chron=None, uskills="", ugear="", wx=None, members=None, narrator=False, loc=None, doing=None, hold=False, scene_tension=0, sled=None, urgent=False):
+    """hold: the scene needs the engine to stay quiet (a threat, someone hurt, a direct question or a correction to answer): no new world events, wildlife,
+    jokes, weather remarks or closing rules this turn. sled: the scene ledger, so nothing the engine adds can contradict what the scene already holds."""
     cfg = settings(p)
     doing = doing if isinstance(doing, dict) else {}
     name = c.get("name") or "Character"
@@ -104,7 +106,7 @@ def build(c, user, st, hist, sim, amb, rp, p, turn, own, mode="story", grp=None,
     amb = amb or {}
     horror, tender = amb.get("horror", 0), amb.get("tender", 0)
     texts = [m.get("content") or "" for m in (hist or [])]
-    lvl = tension.level(texts)
+    lvl = max(tension.level(texts), scene_tension or 0)       # danger is also a creature charging or someone hurt, not only weapon words
     place = (amb.get("place") or {}).get("name") if amb.get("place") else ""
     period = (sim or {}).get("period", "")
     w = (wx or {}).get("weather", "")
@@ -126,13 +128,13 @@ def build(c, user, st, hist, sim, amb, rp, p, turn, own, mode="story", grp=None,
     sad_or_hot = "sad" in mo["kinds"] or "hostile" in mo["kinds"]
 
     # ---- the beat of the world (texture) or a small thing from the character's own day
-    skip = sad_or_hot or tender == 2 or lvl >= 2 or "bye" in mo["kinds"]
+    skip = sad_or_hot or tender == 2 or lvl >= 2 or "bye" in mo["kinds"] or hold
     bt = beats.beat(turn, cid, place, amb.get("indoors") is not False, period, w, horror, cfg["events"], skip)
     sd = "" if bt or skip or not (rt or dg) else beats.seed(turn, cid, rt["key"] if rt else "custom")
     info["beat"] = bt
 
     # ---- the location card this chat stands in: description, atmosphere, objects, exits, secrets, residents and its own events
-    lp = places.parts(loc, CH, US, turn, cfg["events"], skip or narrator, narrator, doing) if loc else None
+    lp = places.parts(loc, CH, US, turn, cfg["events"], skip or narrator or hold, narrator, doing) if loc else None
     if lp and lp["event"]:
         bt = sd = ""            # the card's own event takes the place of a generic small thing
         info["beat"] = ""
@@ -144,8 +146,13 @@ def build(c, user, st, hist, sim, amb, rp, p, turn, own, mode="story", grp=None,
         per = 2 if not grp else max(2, len([m for m in (members or [])]) + 1)
         enc = wildlife.encounter(int(turn) // per, str((grp or {}).get("id") or (grp or {}).get("name") or cid), [scen] + [re.sub(r"(?s)<think>.*?(?:</think>|$)", "", t) for t in texts[-6:]],
                                  place, amb.get("indoors"), period, cfg["wildlife"], cfg["scare"])
-        if enc and enc["stage"] == 0 and (sad_or_hot or tender == 2 or lvl >= 2 or "bye" in mo["kinds"]):
-            enc = None          # never starts in a grieving, tender or leave-taking moment, or on top of a fight (later stages stand on their own)
+        if enc and enc["stage"] == 0 and (sad_or_hot or tender == 2 or lvl >= 2 or "bye" in mo["kinds"] or hold):
+            enc = None
+        if enc and sled:      # a creature the scene already has is never replaced by one the engine drew: the scene wins
+            nm = enc["animal"]["name"].lower()
+            live = [e for e in sled["ents"].values() if e["cls"] in ("animal", "monster") and e["first"] >= 0 and e["state"] in ("active", "present", "calm", "contained") and e["last"] >= sled["n"] - 12]
+            if live and not any(e["noun"] in nm for e in live):
+                enc = None          # never starts in a grieving, tender or leave-taking moment, or on top of a fight (later stages stand on their own)
     if enc:
         bt = sd = ""
         info["beat"] = ""
@@ -194,7 +201,7 @@ def build(c, user, st, hist, sim, amb, rp, p, turn, own, mode="story", grp=None,
             s = f"It is a {daykind}. {CH}'s usual rhythm right now, from the author's routine: {rt['label']}. {STATE_SENT(rt['state'], CH)}"
         L.append(s)
         C.append(s)
-        if rt["state"] != "asleep" and rt["mins_left"] <= 45 and rt["next_key"] in COMMIT and rt["next_key"] != rt["key"]:
+        if not hold and rt["state"] != "asleep" and rt["mins_left"] <= 45 and rt["next_key"] in COMMIT and rt["next_key"] != rt["key"]:
             s2 = (f"In {mins_txt(rt['mins_left'])} {CH}'s usual day moves on to: {rt['next']}. If it comes up naturally, mention it once; people have somewhere to be.")
             L.append(s2)
             C.append(s2)
@@ -205,7 +212,7 @@ def build(c, user, st, hist, sim, amb, rp, p, turn, own, mode="story", grp=None,
     if el >= 1200 and sim:
         L.append(f"{human(el)} of story time passed since the last message. Let it show (a different mood, something they did, a change of place) instead of resetting.")
     # ---- weather and what it does to this person
-    if w:
+    if w and not hold:
         f = world.feel(c, w)
         if f:
             ws = f"Weather and {CH}: it leaves them {f['mood']}; it shows as {f['body']}."
@@ -216,8 +223,8 @@ def build(c, user, st, hist, sim, amb, rp, p, turn, own, mode="story", grp=None,
             L.append(ws)
             C.append(ws)
         if (wx or {}).get("src") == "dynamic":
-            L.append(f"The weather today (the scene has not mentioned it yet; keep it the same all day): {w}" + (f". {wx['trend']}" if wx.get("trend") else "") +
-                     f". Work it in naturally in this reply or soon (a glance outside, what they wear, a remark), then leave it in the background.")
+            L.append(f"The sky today, only if it fits (the scene has not mentioned it): {w}" + (f". {wx['trend']}" if wx.get("trend") else "") +
+                     f". A passing glance or one detail is enough, and it is fine to leave it out; it never outranks what is happening between {CH} and {US}.")
     if (wx or {}).get("season"):
         L.append(f"Season: {wx['season']}. It colours clothes, light, food, daylight hours and small talk.")
     # ---- inner weather
@@ -236,12 +243,12 @@ def build(c, user, st, hist, sim, amb, rp, p, turn, own, mode="story", grp=None,
     C.append(tension.standing(CH, US))
     # ---- what to do on this very turn (rides in the private note: the strongest place)
     T = []
-    ep = endings.plan(own, mo, turn, cid, CH, US, mode) if cfg["endings"] else None
+    ep = endings.plan(own, mo, turn, cid, CH, US, mode) if (cfg["endings"] and not urgent) else None
     if ep:
         T.append(ep["rule"])
     if mo["shape"]:
         T.append(mo["shape"].replace("{CH}", CH).replace("{US}", US))
-    hc = humor.cue(hp, CH, US, turn, cid, mo, mood, lvl, horror, tender, cfg["humor"], tired=bool((rt and rt["state"] in ("asleep", "groggy")) or (dg and dg.get("state") == "resting")))
+    hc = None if hold else humor.cue(hp, CH, US, turn, cid, mo, mood, lvl, horror, tender, cfg["humor"], tired=bool((rt and rt["state"] in ("asleep", "groggy")) or (dg and dg.get("state") == "resting")))
     if hc:
         T.append(hc)
     if wl:

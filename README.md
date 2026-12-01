@@ -221,9 +221,10 @@ crumble/
   config.py        paths, shared state, the character-sheet schema
   storage.py       characters, groups and chats on disk
   textutil.py      reply clean-up, repetition checks, JSON recovery
-  rp/              roleplay engine: dice, actions, combat, romance, group turn-taking
+  rp/              roleplay engine: dice, actions, combat, romance, group turn-taking, instructions in force (rp/directive.py)
   personality/     personality engine: profile, stimulus, dynamics, canon, voice guard, prompt directives
   prompt.py        builds the messages the model sees
+  world.py         the world state: the place and things the user established, who said so, where each thing is
   llm.py           runs the model and the reply pipeline
   memory.py        mood, affection and long-term memory
   recall/          hierarchical memory: store, query analysis, ranked retrieval, learning (short-term / episodic / semantic / emotional)
@@ -257,6 +258,10 @@ Add a license for your repo (for example MIT) as `LICENSE`.
 - **No instruction leaks.** The end-of-prompt reminder is one delimited private note without brackets or "Reply as <name>" wording. Anything that still leaks (`[Reply as ...]`, `[As Faith]`, `<<note>>`, `(Write only ...)`) is stripped from the reply (`crumble/sanitize.py`), cut off at generation time by stop sequences, and retried when the model wrote as the user.
 - **Narration format.** Everything that is not spoken dialogue is shown between `*asterisks*`; stray `(asides)` and `[asides]` become narration.
 - **Story time.** `crumble/simtime.py` derives the clock from the story ("Monday morning", "three hours later", "the next morning", "at 3pm", author setting notes) every turn. The character gets the story clock instead of the PC's clock, the "time since last message" is story time, and replies that contradict it (night talk at noon) are retried. Without any time in the story, the real clock is used as before.
+
+- **The user's facts outrank the character's universe.** `crumble/world.py` reads the whole chat every turn (no model call) and keeps what the user established: the place the story is in ("I came to Night City"), where the scene is ("We're inside an abandoned warehouse", indoors), and the things in it with where they are and who holds them ("a red motorcycle outside", "I pick up a metal pipe"). The prompt's authority order puts these above the sheet's default world, so a Batman in Night City is still Batman, but the city is Night City. The character's own world (Gotham) is kept as *home* ("back in Gotham" is fine, "here in Gotham" is retried), and stored memories and summaries are vetoed or corrected when they carry it back in as "here".
+- **Facts, assumptions and new events are kept apart.** Established by the user (binding) / shown in the story by the character (true, but cannot remove the user's things) / not established (the character may discover it as an *event*, never state it as settled fact). A thing the user put in the scene cannot be declared gone with no cause shown in the same reply (an engine, someone riding off); a question about it ("Is the motorcycle still outside?") is answered from the state.
+- **Characters keep their autonomy, but cannot silently override.** `crumble/rp/directive.py` tracks imperatives the user gave the character ("Don't follow me", "Stay here", "Don't move", "Stay behind me", "Don't touch me"), each with its own lifetime, replaced or released by "come here" / "you can move". A reply that does the opposite without saying so (a step closer, following, going out after) has the gesture cut or is regenerated with the instruction quoted. Arguing, asking "why not?" and refusing *openly* ("No. I'm not staying here.") are all allowed; once refused, the instruction is spent until the user repeats it.
 
 ## Environmental awareness (`crumble/ambience.py`)
 

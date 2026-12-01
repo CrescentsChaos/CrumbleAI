@@ -224,7 +224,10 @@ def drop_echo_sentences(text, grams, n=8, share=.7):
             if not quoted and len(w) >= n and sum(len(r.split()) for r in find_echoes(s, grams, n)) >= share * len(w):
                 continue
             kept.append(s)
-        lines.append("".join(kept))
+        ln = "".join(kept)
+        if ln.count("*") % 2:     # a sentence cut out of an *action* takes the span's star with it, so one star is left over
+            ln = re.sub(r"(?<!\*)\*[ \t]*(?=[\"\u201c]|$)", "", ln, count=1)
+        lines.append(ln)
     out = "\n".join(lines)
     out = re.sub(r"\*\s*\*", " ", out)
     out = re.sub(r"[ \t]{2,}", " ", out)

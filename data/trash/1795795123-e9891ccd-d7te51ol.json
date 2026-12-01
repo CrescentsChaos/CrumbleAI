@@ -1,0 +1,385 @@
+{
+ "id": "d7te51ol",
+ "title": "anyone?",
+ "updated": 1795774739.6288362,
+ "history": [
+  {
+   "role": "user",
+   "content": "anyone?",
+   "ts": 1795774627668
+  },
+  {
+   "role": "assistant",
+   "content": "*raises an eyebrow, a ghost of a smirk tugging at the corner of her mouth* You could always join me and find out.",
+   "think": "",
+   "ts": 1795774636999,
+   "stat": {
+    "tok": 29,
+    "ms": 9174
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [],
+   "dyn": {
+    "tone": "deadpan",
+    "quirk": "joke",
+    "len": "short"
+   },
+   "seen": 1795774627719,
+   "mundo": {
+    "add": [],
+    "scene": "",
+    "recent": []
+   },
+   "snap": "{\"mood\":\"neutral\",\"emoji\":\"😐\",\"energy\":\"medium\",\"affection\":50,\"facts\":[],\"summary\":\"\",\"sumUpto\":0}",
+   "thought": "I wonder what they're like under that cloak",
+   "bd": {
+    "c": "e9891ccd",
+    "dv": 2.4,
+    "h": 0
+   },
+   "mo": {
+    "m": "hopeful",
+    "e": "🤞",
+    "d": 2,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "find what out?",
+   "ts": 1795774716618
+  },
+  {
+   "role": "assistant",
+   "content": "Crescent, I must know. *glances out the rain-spattered window*",
+   "think": "",
+   "ts": 1795774721406,
+   "stat": {
+    "tok": 35,
+    "ms": 4640
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [
+    "e1"
+   ],
+   "dyn": {
+    "tone": "curious",
+    "quirk": null,
+    "len": "tiny"
+   },
+   "seen": 1795774716671,
+   "mundo": {
+    "add": [],
+    "scene": "In a dimly lit tavern, {{char}} sits alone at a table with a drink",
+    "recent": [
+     {
+      "text": "{{char}} flirtatiously invites {{user}} to join her",
+      "imp": 0.19,
+      "turn": 2,
+      "ts": 1795774642686
+     }
+    ]
+   },
+   "snap": "{\"mood\":\"hopeful\",\"emoji\":\"🤞\",\"energy\":\"medium\",\"affection\":52,\"facts\":[],\"summary\":\"\",\"sumUpto\":0,\"cast\":{\"un\":\"\",\"ug\":\"m\",\"wrong\":[]},\"pers\":{\"frac\":0.25,\"grudge\":0,\"va\":[0.375,0.231],\"mood\":\"hopeful\",\"ts\":1795774642684,\"n\":1,\"drift\":[{\"ts\":1795774642684,\"score\":100,\"flags\":[]}],\"canon\":[]},\"chron\":{\"v\":1,\"seq\":0,\"turn\":2,\"covered\":2,\"items\":[]}}",
+   "thought": "He's either very naive or hiding something.",
+   "bd": {
+    "c": "e9891ccd",
+    "dv": 0.12,
+    "h": 0
+   },
+   "mo": {
+    "m": "curious",
+    "e": "🤔",
+    "d": 0,
+    "f": 0
+   }
+  },
+  {
+   "role": "user",
+   "content": "what?",
+   "ts": 1795774728922
+  },
+  {
+   "role": "assistant",
+   "content": "\"Ah, a secret.\" *leans in, eyes glinting with mischief* \"I thought you were supposed to be the mysterious one. Perhaps I should keep my cards close to the chest too, lest you steal them and play me for a fool.\" *smirks*",
+   "think": "",
+   "ts": 1795774734196,
+   "stat": {
+    "tok": 58,
+    "ms": 5129
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "recalled": [],
+   "dyn": {
+    "tone": "deadpan",
+    "quirk": null,
+    "len": "medium"
+   },
+   "seen": 1795774728973,
+   "mundo": {
+    "add": [],
+    "scene": "Sitting in a dimly lit tavern, rain pattering outside",
+    "recent": [
+     {
+      "text": "{{char}} flirtatiously invites {{user}} to join her",
+      "imp": 0.19,
+      "turn": 2,
+      "ts": 1795774642686
+     },
+     {
+      "text": "{{char}} hints at a secret, {{user}} asks for clarification",
+      "imp": 0.13,
+      "turn": 4,
+      "ts": 1795774726362
+     }
+    ]
+   },
+   "snap": "{\"mood\":\"curious\",\"emoji\":\"🤔\",\"energy\":\"high\",\"affection\":52,\"facts\":[],\"summary\":\"\",\"sumUpto\":0,\"cast\":{\"un\":\"\",\"ug\":\"m\",\"wrong\":[]},\"pers\":{\"frac\":0.7,\"grudge\":0,\"va\":[0.25,0.4],\"mood\":\"curious\",\"ts\":1795774726362,\"n\":2,\"drift\":[{\"ts\":1795774642684,\"score\":100,\"flags\":[]},{\"ts\":1795774726362,\"score\":100,\"flags\":[]}],\"canon\":[]},\"chron\":{\"v\":1,\"seq\":0,\"turn\":4,\"covered\":4,\"items\":[]}}",
+   "thought": "He's either playing dumb or truly oblivious. Either way, it's entertaining.",
+   "bd": {
+    "c": "e9891ccd",
+    "dv": 1.3,
+    "h": 0
+   },
+   "mo": {
+    "m": "amused",
+    "e": "😄",
+    "d": 1,
+    "f": 1
+   }
+  }
+ ],
+ "state": {
+  "mood": "amused",
+  "emoji": "😄",
+  "energy": "high",
+  "affection": 53,
+  "facts": [],
+  "summary": "",
+  "sumUpto": 0,
+  "log": [
+   {
+    "ts": 1795774642684,
+    "mood": "hopeful",
+    "emoji": "🤞",
+    "aff": 52,
+    "thought": "I wonder what they're like under that cloak",
+    "score": 100
+   },
+   {
+    "ts": 1795774726362,
+    "mood": "curious",
+    "emoji": "🤔",
+    "aff": 52,
+    "thought": "He's either very naive or hiding something.",
+    "score": 100
+   },
+   {
+    "ts": 1795774739306,
+    "mood": "amused",
+    "emoji": "😄",
+    "aff": 53,
+    "thought": "He's either playing dumb or truly oblivious. Either way, it's entertaining.",
+    "score": 100
+   }
+  ],
+  "mem": {
+   "v": 2,
+   "seq": 1,
+   "turn": 6,
+   "rev": 4,
+   "scene": "In a dimly lit tavern, rain pattering outside",
+   "recent": [
+    {
+     "text": "{{char}} flirtatiously invites {{user}} to join her",
+     "imp": 0.19,
+     "turn": 2,
+     "ts": 1795774642686
+    },
+    {
+     "text": "{{char}} hints at a secret, {{user}} asks for clarification",
+     "imp": 0.13,
+     "turn": 4,
+     "ts": 1795774726362
+    },
+    {
+     "text": "{{char}} teased {{user}} about a secret",
+     "imp": 0.49,
+     "turn": 6,
+     "ts": 1795774739306
+    }
+   ],
+   "items": [
+    {
+     "id": "e1",
+     "t": "episodic",
+     "text": "raises an eyebrow, a ghost of a smirk tugging at the corner of her mouth",
+     "imp": 0.45,
+     "ts": 1795774636999,
+     "turn": 2,
+     "n": 2,
+     "last": 4,
+     "pin": false,
+     "src": "rule",
+     "ver": 1,
+     "kind": "event",
+     "who": "{{char}}",
+     "rsrc": "scene",
+     "evid": "raises an eyebrow, a ghost of a smirk tugging at the corner of her mouth",
+     "msg": 1,
+     "ctx": "anyone?",
+     "people": []
+    }
+   ],
+   "legacy": true,
+   "ents": {},
+   "rels": [],
+   "archive": [],
+   "tomb": [],
+   "ing": {
+    "n": 5,
+    "fps": [],
+    "cp": {
+     "4": "222224a4c9"
+    }
+   }
+  },
+  "cast": {
+   "un": "",
+   "ug": "m",
+   "wrong": []
+  },
+  "pers": {
+   "frac": 0.6,
+   "grudge": 0,
+   "va": [
+    0.65,
+    0.4
+   ],
+   "mood": "amused",
+   "ts": 1795774739305,
+   "n": 3,
+   "drift": [
+    {
+     "ts": 1795774642684,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1795774726362,
+     "score": 100,
+     "flags": []
+    },
+    {
+     "ts": 1795774739305,
+     "score": 100,
+     "flags": []
+    }
+   ],
+   "canon": []
+  },
+  "chron": {
+   "v": 1,
+   "seq": 2,
+   "turn": 6,
+   "covered": 6,
+   "items": [
+    {
+     "id": "c1",
+     "t": "{{char}}: Ah, a secret.\" leans in, eyes glinting with mischief \"I thought you were supposed to be the mysterious one.",
+     "k": "secret",
+     "w": 2,
+     "turn": 5,
+     "keys": [
+      "eye",
+      "glint",
+      "lean",
+      "mischief",
+      "mysterious",
+      "secret",
+      "suppos",
+      "thought"
+     ],
+     "pin": true,
+     "n": 0,
+     "last": 0
+    },
+    {
+     "id": "c2",
+     "t": "{{char}}: Perhaps I should keep my cards close to the chest too, lest you steal them and play me for a fool.\" smirks",
+     "k": "object",
+     "w": 2,
+     "turn": 5,
+     "keys": [
+      "card",
+      "chest",
+      "clos",
+      "fool",
+      "keep",
+      "lest",
+      "perhap",
+      "play",
+      "smirk"
+     ],
+     "pin": false,
+     "n": 0,
+     "last": 0
+    }
+   ]
+  }
+ },
+ "cfg": {
+  "mode": "story",
+  "length": "auto",
+  "scene": "",
+  "notes": [],
+  "theme": null
+ },
+ "rp": {
+  "rel": {
+   "e9891ccd": {
+    "type": "auto",
+    "v": 3.82,
+    "ms": [],
+    "hist": [],
+    "peak": 3.82
+   }
+  },
+  "body": {
+   "user": {
+    "inj": [],
+    "ill": [],
+    "tired": 0,
+    "dead": false,
+    "died": null,
+    "stash": null,
+    "rev": 0,
+    "n": 0,
+    "ko": false
+   },
+   "e9891ccd": {
+    "inj": [],
+    "ill": [],
+    "tired": 0,
+    "dead": false,
+    "died": null,
+    "stash": null,
+    "rev": 0,
+    "n": 0,
+    "ko": false
+   }
+  }
+ }
+}

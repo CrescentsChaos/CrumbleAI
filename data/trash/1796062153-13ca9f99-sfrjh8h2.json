@@ -1,0 +1,278 @@
+{
+ "id": "sfrjh8h2",
+ "title": "My name is Crescent. I'm 24, and I'm a f",
+ "updated": 1796062149.2053838,
+ "history": [
+  {
+   "role": "user",
+   "content": "My name is Crescent. I'm 24, and I'm a forensic photographer from Bangladesh.",
+   "ts": 1796062136149
+  },
+  {
+   "role": "assistant",
+   "content": "\"Crescent, huh? Sounds like a superhero name. You any good at saving people from burning buildings?\" *Dahee grins, leaning back and eyeing him appraisingly.* \"I'm Dahee.\"",
+   "think": "",
+   "ts": 1796062144892,
+   "stat": {
+    "tok": 45,
+    "ms": 8426
+   },
+   "pers": {
+    "score": 100,
+    "flags": [],
+    "retries": 0
+   },
+   "wild": {
+    "name": "Indian Cobra",
+    "sci": "Naja naja",
+    "class": "Reptile",
+    "mood": "terror",
+    "stage": 1,
+    "of": 4,
+    "tier": 3,
+    "rarity": "Uncommon",
+    "habitat": "Indoors",
+    "sprite": "/animals/sprites/indian_cobra.png",
+    "size": 1.25,
+    "weight": 1.35,
+    "diet": "Carnivore"
+   },
+   "recalled": [
+    "s1",
+    "s2"
+   ],
+   "dyn": {
+    "tone": "flustered",
+    "quirk": null,
+    "len": "short"
+   },
+   "seen": 1796062136323,
+   "mundo": {
+    "add": [],
+    "scene": "",
+    "recent": []
+   },
+   "snap": "{\"mood\":\"neutral\",\"emoji\":\"😐\",\"energy\":\"medium\",\"affection\":50,\"facts\":[],\"summary\":\"\",\"sumUpto\":0}",
+   "thought": "He's cute. And funny. I like him already.",
+   "bd": {
+    "c": "13ca9f99",
+    "dv": 3.5,
+    "h": 0
+   },
+   "mo": {
+    "m": "amused",
+    "e": "😄",
+    "d": 3,
+    "f": 1
+   }
+  }
+ ],
+ "state": {
+  "mood": "amused",
+  "emoji": "😄",
+  "energy": "high",
+  "affection": 53,
+  "facts": [
+   "{{user}}'s name is Crescent",
+   "{{user}} is a forensic photographer from Bangladesh"
+  ],
+  "summary": "",
+  "sumUpto": 0,
+  "log": [
+   {
+    "ts": 1796062149167,
+    "mood": "amused",
+    "emoji": "😄",
+    "aff": 53,
+    "thought": "He's cute. And funny. I like him already.",
+    "score": 100
+   }
+  ],
+  "mem": {
+   "v": 2,
+   "seq": 2,
+   "turn": 2,
+   "rev": 5,
+   "scene": "In a bustling coffee shop",
+   "recent": [
+    {
+     "text": "{{char}} made a playful joke about {{user}}'s name",
+     "imp": 0.48,
+     "turn": 2,
+     "ts": 1796062149167
+    }
+   ],
+   "items": [
+    {
+     "id": "s1",
+     "t": "semantic",
+     "text": "{{user}}'s name is Crescent",
+     "imp": 0.94,
+     "ts": 1796062136149,
+     "turn": 1,
+     "n": 2,
+     "last": 2,
+     "pin": true,
+     "src": "rule",
+     "ver": 2,
+     "subj": "user",
+     "kind": "fact",
+     "who": "{{user}}",
+     "rsrc": "user",
+     "evid": "My name is Crescent.",
+     "msg": 0,
+     "slot": "{{user}}:name",
+     "people": [],
+     "seen": 2,
+     "upd": 1796062149167
+    },
+    {
+     "id": "s2",
+     "t": "semantic",
+     "text": "{{user}} is a forensic photographer from Bangladesh",
+     "imp": 0.59,
+     "ts": 1796062136149,
+     "turn": 1,
+     "n": 2,
+     "last": 2,
+     "pin": false,
+     "src": "rule",
+     "ver": 2,
+     "subj": "user",
+     "kind": "fact",
+     "who": "{{user}}",
+     "rsrc": "user",
+     "evid": "I'm 24, and I'm a forensic photographer from Bangladesh.",
+     "msg": 0,
+     "people": [],
+     "seen": 2,
+     "upd": 1796062149167
+    }
+   ],
+   "legacy": true,
+   "ents": {
+    "bangladesh": {
+     "name": "Bangladesh",
+     "kind": "place",
+     "aliases": [],
+     "first": 0,
+     "last": 0,
+     "n": 1
+    }
+   },
+   "rels": [],
+   "archive": [],
+   "tomb": [],
+   "ing": {
+    "n": 1,
+    "fps": [],
+    "cp": {
+     "0": "15a794d556"
+    }
+   }
+  },
+  "cast": {
+   "un": "Crescent",
+   "ug": "m",
+   "wrong": []
+  },
+  "pers": {
+   "frac": 0.455,
+   "grudge": 0,
+   "va": [
+    0.65,
+    0.4
+   ],
+   "mood": "amused",
+   "ts": 1796062149165,
+   "n": 1,
+   "drift": [
+    {
+     "ts": 1796062149165,
+     "score": 100,
+     "flags": []
+    }
+   ],
+   "canon": []
+  },
+  "chron": {
+   "v": 1,
+   "seq": 2,
+   "turn": 2,
+   "covered": 2,
+   "items": [
+    {
+     "id": "c1",
+     "t": "{{user}}: My name is {{user}}.",
+     "k": "identity",
+     "w": 2,
+     "turn": 0,
+     "keys": [
+      "nam"
+     ],
+     "pin": true,
+     "n": 0,
+     "last": 0
+    },
+    {
+     "id": "c2",
+     "t": "{{user}}: I'm 24, and I'm a forensic photographer from Bangladesh.",
+     "k": "identity",
+     "w": 4,
+     "turn": 0,
+     "keys": [
+      "24",
+      "bangladesh",
+      "forensic",
+      "photographer"
+     ],
+     "pin": true,
+     "n": 0,
+     "last": 0
+    }
+   ]
+  }
+ },
+ "cfg": {
+  "mode": "story",
+  "length": "auto",
+  "scene": "",
+  "notes": [],
+  "theme": null
+ },
+ "rp": {
+  "rel": {
+   "13ca9f99": {
+    "type": "auto",
+    "v": 3.5,
+    "ms": [],
+    "hist": [],
+    "peak": 3.5
+   }
+  },
+  "body": {
+   "user": {
+    "inj": [],
+    "ill": [],
+    "tired": 0,
+    "dead": false,
+    "died": null,
+    "stash": null,
+    "rev": 0,
+    "n": 0,
+    "ko": false
+   },
+   "13ca9f99": {
+    "inj": [],
+    "ill": [],
+    "tired": 0,
+    "dead": false,
+    "died": null,
+    "stash": null,
+    "rev": 0,
+    "n": 0,
+    "ko": false
+   }
+  }
+ }
+}

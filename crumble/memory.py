@@ -143,6 +143,14 @@ def summarize(b):
     n = c.get("name") or "Character"
     led = identity.build(c, user, b["history"], persona=b.get("persona"))
     user = led["user"]["name"]
+    wst = None      # the place the user put the story in outranks the character's own world: the summary is pinned to it and cleaned of the other one
+    try:
+        from . import world
+        wst = world.derive(b["history"], user, n, [], c.get("scenario") or "",
+                           sheet_text=" ".join(str(c.get(k) or "") for k in ("description", "personality", "scenario", "backstory", "background", "lore"))[:4000])
+        where = where or (wst.get("place") or {}).get("name", "")[:80]
+    except Exception:
+        wst = None
     convo = "\n".join(_line(m, n, user, None, 700) for m in b["history"])
     prev = identity.strip_characters(b.get("summary") or "") or "none"     # who someone is comes from the cast ledger, not from the summary
     ask = (identity_line(c, n) + identity.roster(led) + f"\nPrevious memory notes: {prev}\n\nNew events to fold in:\n{convo}\n\n"
@@ -163,7 +171,11 @@ def summarize(b):
     ch = r["choices"][0]
     txt = THINK.sub("", ch["message"]["content"]).strip()
     txt = trim_sentence(txt) if ch.get("finish_reason") == "length" else txt
-    return pin_location(identity.sanitize_summary(txt, led, [m["content"] for m in b["history"] if m["role"] == "user"], b.get("persona") or ""), where)
+    txt = identity.sanitize_summary(txt, led, [m["content"] for m in b["history"] if m["role"] == "user"], b.get("persona") or "")
+    if wst:
+        from . import world
+        txt = world.sanitize(txt, wst)
+    return pin_location(txt, where)
 
 
 def memorize(b):

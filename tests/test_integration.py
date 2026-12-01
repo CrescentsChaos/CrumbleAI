@@ -64,13 +64,13 @@ class GenerateTests(unittest.TestCase):
         self.assertIn("ai_speak", r["flags"])
 
     def test_engine_off_is_untouched(self):
-        fake = h.install(h.FakeLLM(["As an AI language model, I'd be happy to help!"]))
+        fake = h.install(h.FakeLLM(["As an AI language model, I don't appreciate being called an idiot, and I'd be happy to help!"]))
         r = generate_reply(req(h.BOLD, pers=None), None)
         self.assertNotIn("pers", r)
         self.assertEqual(len(fake.calls), 1)
 
     def test_guard_off_means_no_rerolls(self):
-        fake = h.install(h.FakeLLM(["As an AI language model, hi."]))
+        fake = h.install(h.FakeLLM(["As an AI language model, I am not an idiot."]))
         generate_reply(req(h.BOLD, pers=dict(ON, guard=False)), None)
         self.assertEqual(len(fake.calls), 1)
 
